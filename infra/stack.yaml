@@ -1,0 +1,286 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: AML alert investigation copilot - buckets, EC2 host for Streamlit, instance role
+
+Parameters:
+  Project:
+    Type: String
+    AllowedPattern: "^[a-z][a-z0-9-]{2,20}$"
+    ConstraintDescription: 3 to 21 characters, lowercase letters, digits and hyphens, starting with a letter.
+    Description: Prefix of the bucket, role and instance names. Passed by deploy.sh from PROJECT.
+  VpcId:
+    Type: AWS::EC2::VPC::Id
+    Description: Default VPC
+  SubnetId:
+    Type: AWS::EC2::Subnet::Id
+    Description: Public subnet in the default VPC (outbound internet access only is needed)
+  LaunchInstance:
+    Type: String
+    AllowedValues: ["true", "false"]
+    Default: "false"
+    Description: Deploy.sh creates the buckets first, uploads the bundle, then sets this to true.
+  AmiId:
+    Type: AWS::SSM::Parameter::Value<AWS::EC2::Image::Id>
+    Default: /aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-arm64
+  GeminiSecretName:
+    Type: String
+    Default: aml-copilot/gemini-api-key
+  OpenRouterSecretName:
+    Type: String
+    Default: aml-copilot/openrouter-api-key
+
+Conditions:
+  CreateInstance: !Equals [!Ref LaunchInstance, "true"]
+
+Resources:
+  # ---------------------------------------------------------------- buckets
+  RawBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Sub "${Project}-raw-${AWS::AccountId}"
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+      VersioningConfiguration:
+        Status: Enabled
+
+  RawBucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref RawBucket
+      PolicyDocument:
+        Statement:
+          - Sid: DenyInsecureTransport
+            Effect: Deny
+            Principal: "*"
+            Action: "s3:*"
+            Resource: [!GetAtt RawBucket.Arn, !Sub "${RawBucket.Arn}/*"]
+            Condition:
+              Bool:
+                aws:SecureTransport: "false"
+
+  CuratedBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Sub "${Project}-curated-${AWS::AccountId}"
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+      VersioningConfiguration:
+        Status: Enabled
+
+  CuratedBucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref CuratedBucket
+      PolicyDocument:
+        Statement:
+          - Sid: DenyInsecureTransport
+            Effect: Deny
+            Principal: "*"
+            Action: "s3:*"
+            Resource: [!GetAtt CuratedBucket.Arn, !Sub "${CuratedBucket.Arn}/*"]
+            Condition:
+              Bool:
+                aws:SecureTransport: "false"
+
+  EvalBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Sub "${Project}-eval-${AWS::AccountId}"
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+      VersioningConfiguration:
+        Status: Enabled
+
+  EvalBucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref EvalBucket
+      PolicyDocument:
+        Statement:
+          - Sid: DenyInsecureTransport
+            Effect: Deny
+            Principal: "*"
+            Action: "s3:*"
+            Resource: [!GetAtt EvalBucket.Arn, !Sub "${EvalBucket.Arn}/*"]
+            Condition:
+              Bool:
+                aws:SecureTransport: "false"
+
+  # Audit bucket: Object Lock (governance, 7 days). Kept when the stack is deleted because locked
+  # objects cannot be removed before retention ends.
+  AuditBucket:
+    Type: AWS::S3::Bucket
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      BucketName: !Sub "${Project}-audit-${AWS::AccountId}"
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+      VersioningConfiguration:
+        Status: Enabled
+      ObjectLockEnabled: true
+      ObjectLockConfiguration:
+        ObjectLockEnabled: Enabled
+        Rule:
+          DefaultRetention:
+            Mode: GOVERNANCE
+            Days: 7
+
+  AuditBucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      Bucket: !Ref AuditBucket
+      PolicyDocument:
+        Statement:
+          - Sid: DenyInsecureTransport
+            Effect: Deny
+            Principal: "*"
+            Action: "s3:*"
+            Resource: [!GetAtt AuditBucket.Arn, !Sub "${AuditBucket.Arn}/*"]
+            Condition:
+              Bool:
+                aws:SecureTransport: "false"
+
+  # ---------------------------------------------------------------- instance role
+  InstanceRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: !Sub "${Project}-ec2-role"
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: ec2.amazonaws.com
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore
+      Policies:
+        - PolicyName: !Sub "${Project}-app-access"
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Sid: ReadCurated
+                Effect: Allow
+                Action: [s3:GetObject]
+                Resource: !Sub "${CuratedBucket.Arn}/*"
+              - Sid: ListCurated
+                Effect: Allow
+                Action: [s3:ListBucket]
+                Resource: !GetAtt CuratedBucket.Arn
+              - Sid: ReadBundle
+                Effect: Allow
+                Action: [s3:GetObject]
+                Resource: !Sub "${RawBucket.Arn}/bundle/*"
+              - Sid: AuditReadWrite
+                Effect: Allow
+                Action: [s3:PutObject, s3:GetObject]
+                Resource: !Sub "${AuditBucket.Arn}/*"
+              - Sid: AuditList
+                Effect: Allow
+                Action: [s3:ListBucket]
+                Resource: !GetAtt AuditBucket.Arn
+              - Sid: EvalReadWrite
+                Effect: Allow
+                Action: [s3:PutObject, s3:GetObject]
+                Resource: !Sub "${EvalBucket.Arn}/*"
+              - Sid: EvalList
+                Effect: Allow
+                Action: [s3:ListBucket]
+                Resource: !GetAtt EvalBucket.Arn
+              - Sid: ReadGeminiKey
+                Effect: Allow
+                Action: [secretsmanager:GetSecretValue]
+                Resource: !Sub "arn:${AWS::Partition}:secretsmanager:${AWS::Region}:${AWS::AccountId}:secret:${GeminiSecretName}-*"
+              - Sid: ReadOpenRouterKey
+                Effect: Allow
+                Action: [secretsmanager:GetSecretValue]
+                Resource: !Sub "arn:${AWS::Partition}:secretsmanager:${AWS::Region}:${AWS::AccountId}:secret:${OpenRouterSecretName}-*"
+
+  InstanceProfile:
+    Type: AWS::IAM::InstanceProfile
+    Properties:
+      InstanceProfileName: !Sub "${Project}-ec2-profile"
+      Roles: [!Ref InstanceRole]
+
+  # ---------------------------------------------------------------- instance
+  InstanceSecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: No inbound rules. Access is through SSM Session Manager port forwarding.
+      VpcId: !Ref VpcId
+      SecurityGroupIngress: []
+
+  AppInstance:
+    Type: AWS::EC2::Instance
+    Condition: CreateInstance
+    Properties:
+      ImageId: !Ref AmiId
+      InstanceType: t4g.small
+      IamInstanceProfile: !Ref InstanceProfile
+      MetadataOptions:
+        HttpTokens: required
+        HttpEndpoint: enabled
+      BlockDeviceMappings:
+        - DeviceName: /dev/xvda
+          Ebs:
+            VolumeSize: 16
+            VolumeType: gp3
+            Encrypted: true
+      NetworkInterfaces:
+        - DeviceIndex: "0"
+          AssociatePublicIpAddress: true
+          SubnetId: !Ref SubnetId
+          GroupSet: [!Ref InstanceSecurityGroup]
+      Tags:
+        - Key: Name
+          Value: !Sub "${Project}-app"
+      UserData:
+        Fn::Base64: !Sub |
+          #!/bin/bash
+          # Stub: fetch the real bootstrap script (infra/ec2_bootstrap.sh) from the raw bucket and run it.
+          set -euo pipefail
+          aws s3 cp "s3://${RawBucket}/bundle/ec2_bootstrap.sh" /tmp/ec2_bootstrap.sh --region ${AWS::Region}
+          RAW_BUCKET="${RawBucket}" AWS_REGION="${AWS::Region}" AMLCP_PROJECT="${Project}" AMLCP_ACCOUNT_ID="${AWS::AccountId}" OPENROUTER_SECRET_NAME="${OpenRouterSecretName}" GEMINI_SECRET_NAME="${GeminiSecretName}" bash /tmp/ec2_bootstrap.sh
+
+Outputs:
+  RawBucketName:
+    Value: !Ref RawBucket
+  CuratedBucketName:
+    Value: !Ref CuratedBucket
+  EvalBucketName:
+    Value: !Ref EvalBucket
+  AuditBucketName:
+    Value: !Ref AuditBucket
+  InstanceId:
+    Condition: CreateInstance
+    Value: !Ref AppInstance

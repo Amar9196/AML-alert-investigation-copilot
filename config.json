@@ -1,0 +1,35 @@
+{
+  "region": "us-east-1",
+  "llm_provider": "mock",
+  "model_id": "claude-sonnet-5-5",
+  "anthropic_secret_name": "aml-copilot/anthropic-api-key",
+  "providers": {
+    "gemini": {
+      "base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
+      "model_id": "gemini-3.5-flash",
+      "api_key_env": "GEMINI_API_KEY",
+      "secret_name": "aml-copilot/gemini-api-key",
+      "max_tokens": 4096,
+      "reasoning_effort": "none",
+      "rpm": 8
+    },
+    "openrouter": {
+      "base_url": "https://openrouter.ai/api/v1",
+      "model_id": "nvidia/nemotron-3.5-super-vl:free",
+      "reasoning": {"enabled": false},
+      "api_key_env": "OPENROUTER_API_KEY",
+      "secret_name": "aml-copilot/openrouter-api-key",
+      "max_tokens": 4096,
+      "rpm": 15
+    }
+  },
+  "prompt_version": "v2",
+  "confidence_threshold": 0.7,
+  "backend": "local",
+  "data_dir": "data/sample",
+  "typology_dir": "typology",
+  "media_dir": "media",
+  "media_screening": true,
+  "audit_dir": "audit_local",
+  "cache_dir": ".cache"
+}

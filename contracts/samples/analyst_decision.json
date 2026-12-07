@@ -1,0 +1,7 @@
+{
+  "alert_id": "ALT-0001",
+  "decision": "ESCALATE",
+  "agrees_with_copilot": true,
+  "reason": "Seven deposits just under 10,000 USD in 13 days.",
+  "investigation_hash": "c283fda096fc743755cfb0e30ddcef7b0fce8c2df1c2d4960a13d32770b45329"
+}

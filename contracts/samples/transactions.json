@@ -1,0 +1,137 @@
+{
+  "transactions": [
+    {
+      "txn_id": "TXN-0000111",
+      "account_id": "ACC-00001",
+      "counterparty_id": null,
+      "amount": 9700.0,
+      "currency": "USD",
+      "direction": "in",
+      "channel": "cash",
+      "country": "US",
+      "timestamp": "2026-07-13T12:08:00Z",
+      "memo": "Cash deposit"
+    },
+    {
+      "txn_id": "TXN-0000110",
+      "account_id": "ACC-00001",
+      "counterparty_id": null,
+      "amount": 9400.0,
+      "currency": "USD",
+      "direction": "in",
+      "channel": "cash",
+      "country": "US",
+      "timestamp": "2026-07-10T17:44:00Z",
+      "memo": "Cash deposit"
+    },
+    {
+      "txn_id": "TXN-0000109",
+      "account_id": "ACC-00001",
+      "counterparty_id": "CP-00001",
+      "amount": 2150.0,
+      "currency": "USD",
+      "direction": "in",
+      "channel": "ach",
+      "country": "US",
+      "timestamp": "2026-07-10T13:05:00Z",
+      "memo": "Payroll"
+    },
+    {
+      "txn_id": "TXN-0000108",
+      "account_id": "ACC-00001",
+      "counterparty_id": null,
+      "amount": 9900.0,
+      "currency": "USD",
+      "direction": "in",
+      "channel": "cash",
+      "country": "US",
+      "timestamp": "2026-07-08T10:15:00Z",
+      "memo": "Cash deposit"
+    },
+    {
+      "txn_id": "TXN-0000107",
+      "account_id": "ACC-00001",
+      "counterparty_id": null,
+      "amount": 9600.0,
+      "currency": "USD",
+      "direction": "in",
+      "channel": "cash",
+      "country": "US",
+      "timestamp": "2026-07-06T14:31:00Z",
+      "memo": "Cash deposit"
+    },
+    {
+      "txn_id": "TXN-0000106",
+      "account_id": "ACC-00001",
+      "counterparty_id": null,
+      "amount": 9700.0,
+      "currency": "USD",
+      "direction": "in",
+      "channel": "cash",
+      "country": "US",
+      "timestamp": "2026-07-03T11:47:00Z",
+      "memo": "Cash deposit"
+    },
+    {
+      "txn_id": "TXN-0000105",
+      "account_id": "ACC-00001",
+      "counterparty_id": null,
+      "amount": 9800.0,
+      "currency": "USD",
+      "direction": "in",
+      "channel": "cash",
+      "country": "US",
+      "timestamp": "2026-07-02T16:02:00Z",
+      "memo": "Cash deposit"
+    },
+    {
+      "txn_id": "TXN-0000104",
+      "account_id": "ACC-00001",
+      "counterparty_id": null,
+      "amount": 9500.0,
+      "currency": "USD",
+      "direction": "in",
+      "channel": "cash",
+      "country": "US",
+      "timestamp": "2026-07-01T15:20:00Z",
+      "memo": "Cash deposit"
+    },
+    {
+      "txn_id": "TXN-0000103",
+      "account_id": "ACC-00001",
+      "counterparty_id": "CP-00002",
+      "amount": 1400.0,
+      "currency": "USD",
+      "direction": "out",
+      "channel": "ach",
+      "country": "US",
+      "timestamp": "2026-06-30T09:12:00Z",
+      "memo": "July rent"
+    },
+    {
+      "txn_id": "TXN-0000102",
+      "account_id": "ACC-00001",
+      "counterparty_id": "CP-00001",
+      "amount": 2150.0,
+      "currency": "USD",
+      "direction": "in",
+      "channel": "ach",
+      "country": "US",
+      "timestamp": "2026-06-26T13:05:00Z",
+      "memo": "Payroll"
+    },
+    {
+      "txn_id": "TXN-0000101",
+      "account_id": "ACC-00001",
+      "counterparty_id": "CP-00001",
+      "amount": 2150.0,
+      "currency": "USD",
+      "direction": "in",
+      "channel": "ach",
+      "country": "US",
+      "timestamp": "2026-06-12T13:05:00Z",
+      "memo": "Payroll"
+    }
+  ],
+  "truncated": false
+}

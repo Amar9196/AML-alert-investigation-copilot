@@ -1,0 +1,110 @@
+{
+  "synthetic": true,
+  "disclaimer": "All articles, names, outlets and events in this file are fictional and written for demo purposes only. They are not real news and must not be used for real adverse-media screening.",
+  "articles": [
+    {
+      "article_id": "MEDIA-0001",
+      "headline": "Invented regional bakery chain accused of inflating invoices",
+      "source": "The Daily Ledger (mock)",
+      "published": "2026-03-14",
+      "category": "fraud",
+      "summary": "A fictional report says the owner of a made-up bakery chain is alleged to have inflated supplier invoices. The case and all parties are invented for this demo.",
+      "subject_names": ["Erik Popeson"],
+      "subject_ids": ["CUST-0114"]
+    },
+    {
+      "article_id": "MEDIA-0002",
+      "headline": "Imaginary shipping broker named in sanctions probe",
+      "source": "Harbor Courier (mock)",
+      "published": "2026-05-02",
+      "category": "sanctions",
+      "summary": "A fictional shipping broker is said to be under review for routing goods through an invented sanctioned port. No real person or company is described.",
+      "subject_names": ["Edward Fuller"],
+      "subject_ids": []
+    },
+    {
+      "article_id": "MEDIA-0003",
+      "headline": "Made-up property agent faces bribery allegations",
+      "source": "Metro Dispatch (mock)",
+      "published": "2026-06-21",
+      "category": "bribery",
+      "summary": "A fictional property agent is alleged in this invented story to have paid a make-believe city official for permits.",
+      "subject_names": ["BENDER, KAREN"],
+      "subject_ids": []
+    },
+    {
+      "article_id": "MEDIA-0004",
+      "headline": "Fictional courier firm director linked to shell companies",
+      "source": "The Northern Standard (mock)",
+      "published": "2026-07-09",
+      "category": "money_laundering",
+      "summary": "An invented courier firm director is said to have set up several imaginary shell companies. The people and companies in this story do not exist.",
+      "subject_names": ["Joshua Adam Cooke"],
+      "subject_ids": []
+    },
+    {
+      "article_id": "MEDIA-0005",
+      "headline": "Invented market trader cleared of fictional tax charges",
+      "source": "Coastal Times (mock)",
+      "published": "2026-08-17",
+      "category": "tax_evasion",
+      "summary": "A made-up market trader is described as cleared of invented tax charges. The surname is a coincidence and the story is entirely fictional.",
+      "subject_names": ["Marcus Vazquez"],
+      "subject_ids": []
+    },
+    {
+      "article_id": "MEDIA-0006",
+      "headline": "Invented freelance buyer accused of fake refund scheme",
+      "source": "Harbor Business Wire (mock)",
+      "published": "2026-09-02",
+      "category": "fraud",
+      "summary": "A fictional report alleges a made-up buyer ran an invented refund scheme. The person and the events do not exist.",
+      "subject_names": ["Justin Allen"],
+      "subject_ids": [],
+      "subject_country": "US"
+    },
+    {
+      "article_id": "MEDIA-0007",
+      "headline": "Imaginary trading firm linked to a fictional laundering ring",
+      "source": "Metro Dispatch (mock)",
+      "published": "2026-08-24",
+      "category": "money_laundering",
+      "summary": "A made-up trading firm is said to have moved funds through invented intermediaries. The firm and the ring are fictional.",
+      "subject_names": ["Brewer-Henry"],
+      "subject_ids": [],
+      "subject_country": "US"
+    },
+    {
+      "article_id": "MEDIA-0008",
+      "headline": "Made-up consultant named in an invented kickback story",
+      "source": "Coastal Times (mock)",
+      "published": "2026-07-30",
+      "category": "bribery",
+      "summary": "A fictional consultant is alleged in this invented story to have taken kickbacks. The story is entirely fictional.",
+      "subject_names": ["Allison Hill"],
+      "subject_ids": [],
+      "subject_country": "US"
+    },
+    {
+      "article_id": "MEDIA-0009",
+      "headline": "Fictional clinic manager under review for invented billing fraud",
+      "source": "The Northern Standard (mock)",
+      "published": "2026-09-15",
+      "category": "fraud",
+      "summary": "An invented clinic manager is said to be under review for made-up billing practices. No real person is described.",
+      "subject_names": ["Kara Lynn Schmidt"],
+      "subject_ids": [],
+      "subject_country": "US"
+    },
+    {
+      "article_id": "MEDIA-0010",
+      "headline": "Invented import company named in a fictional tax inquiry",
+      "source": "The Daily Ledger (mock)",
+      "published": "2026-10-05",
+      "category": "tax_evasion",
+      "summary": "A made-up import company is described in a fictional inquiry about unpaid taxes. The company does not exist.",
+      "subject_names": ["Newton Ltd"],
+      "subject_ids": []
+    }
+  ]
+}

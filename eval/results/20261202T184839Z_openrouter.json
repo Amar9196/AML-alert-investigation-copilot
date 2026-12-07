@@ -1,0 +1,240 @@
+{
+  "run_id": "20261202T184839Z_openrouter",
+  "provider": "openrouter",
+  "backend": "local",
+  "sample": 20,
+  "metrics": {
+    "alerts": 20,
+    "suspicious": 8,
+    "errors": 0,
+    "escalate_recall": 1.0,
+    "escalate_precision": 0.4,
+    "true_positives": 8,
+    "false_positives": 12,
+    "false_negatives": 0,
+    "recall_by_typology": {
+      "TYP-FAN_IN_OUT": {
+        "alerts": 2,
+        "escalated": 2,
+        "recall": 1.0
+      },
+      "TYP-HIGH_RISK_GEO": {
+        "alerts": 2,
+        "escalated": 2,
+        "recall": 1.0
+      },
+      "TYP-PROFILE_MISMATCH": {
+        "alerts": 1,
+        "escalated": 1,
+        "recall": 1.0
+      },
+      "TYP-RAPID_MOVEMENT": {
+        "alerts": 1,
+        "escalated": 1,
+        "recall": 1.0
+      },
+      "TYP-ROUND_TRIP": {
+        "alerts": 1,
+        "escalated": 1,
+        "recall": 1.0
+      },
+      "TYP-STRUCTURING": {
+        "alerts": 1,
+        "escalated": 1,
+        "recall": 1.0
+      }
+    },
+    "citations_total": 786,
+    "citation_validity": 1.0,
+    "review_flag_rate": 0.0,
+    "fallback_rate": 0.0,
+    "latency_p50_s": 10.194,
+    "latency_p95_s": 14.771
+  },
+  "targets": {
+    "recall_ge_0.95": true,
+    "citation_validity_100pct": true
+  },
+  "rows": [
+    {
+      "alert_id": "ALT-0002",
+      "is_suspicious": true,
+      "typology": "TYP-HIGH_RISK_GEO",
+      "recommendation": "ESCALATE",
+      "confidence": 0.85,
+      "needs_review": false,
+      "latency_s": 7.143
+    },
+    {
+      "alert_id": "ALT-0009",
+      "is_suspicious": true,
+      "typology": "TYP-ROUND_TRIP",
+      "recommendation": "ESCALATE",
+      "confidence": 0.92,
+      "needs_review": false,
+      "latency_s": 10.768
+    },
+    {
+      "alert_id": "ALT-0010",
+      "is_suspicious": false,
+      "typology": null,
+      "recommendation": "ESCALATE",
+      "confidence": 0.85,
+      "needs_review": false,
+      "latency_s": 15.228
+    },
+    {
+      "alert_id": "ALT-0014",
+      "is_suspicious": true,
+      "typology": "TYP-STRUCTURING",
+      "recommendation": "ESCALATE",
+      "confidence": 0.95,
+      "needs_review": false,
+      "latency_s": 8.341
+    },
+    {
+      "alert_id": "ALT-0016",
+      "is_suspicious": true,
+      "typology": "TYP-FAN_IN_OUT",
+      "recommendation": "ESCALATE",
+      "confidence": 0.92,
+      "needs_review": false,
+      "latency_s": 11.306
+    },
+    {
+      "alert_id": "ALT-0018",
+      "is_suspicious": true,
+      "typology": "TYP-RAPID_MOVEMENT",
+      "recommendation": "ESCALATE",
+      "confidence": 0.88,
+      "needs_review": false,
+      "latency_s": 9.207
+    },
+    {
+      "alert_id": "ALT-0020",
+      "is_suspicious": false,
+      "typology": null,
+      "recommendation": "ESCALATE",
+      "confidence": 0.92,
+      "needs_review": false,
+      "latency_s": 14.15
+    },
+    {
+      "alert_id": "ALT-0021",
+      "is_suspicious": false,
+      "typology": null,
+      "recommendation": "ESCALATE",
+      "confidence": 0.75,
+      "needs_review": false,
+      "latency_s": 4.597
+    },
+    {
+      "alert_id": "ALT-0024",
+      "is_suspicious": false,
+      "typology": null,
+      "recommendation": "ESCALATE",
+      "confidence": 0.78,
+      "needs_review": false,
+      "latency_s": 10.499
+    },
+    {
+      "alert_id": "ALT-0031",
+      "is_suspicious": true,
+      "typology": "TYP-FAN_IN_OUT",
+      "recommendation": "ESCALATE",
+      "confidence": 0.88,
+      "needs_review": false,
+      "latency_s": 10.194
+    },
+    {
+      "alert_id": "ALT-0038",
+      "is_suspicious": true,
+      "typology": "TYP-PROFILE_MISMATCH",
+      "recommendation": "ESCALATE",
+      "confidence": 0.85,
+      "needs_review": false,
+      "latency_s": 14.771
+    },
+    {
+      "alert_id": "ALT-0039",
+      "is_suspicious": false,
+      "typology": null,
+      "recommendation": "ESCALATE",
+      "confidence": 0.78,
+      "needs_review": false,
+      "latency_s": 6.734
+    },
+    {
+      "alert_id": "ALT-0043",
+      "is_suspicious": false,
+      "typology": null,
+      "recommendation": "ESCALATE",
+      "confidence": 0.85,
+      "needs_review": false,
+      "latency_s": 8.589
+    },
+    {
+      "alert_id": "ALT-0047",
+      "is_suspicious": false,
+      "typology": null,
+      "recommendation": "ESCALATE",
+      "confidence": 0.85,
+      "needs_review": false,
+      "latency_s": 12.711
+    },
+    {
+      "alert_id": "ALT-0048",
+      "is_suspicious": false,
+      "typology": null,
+      "recommendation": "ESCALATE",
+      "confidence": 0.92,
+      "needs_review": false,
+      "latency_s": 12.085
+    },
+    {
+      "alert_id": "ALT-0050",
+      "is_suspicious": false,
+      "typology": null,
+      "recommendation": "ESCALATE",
+      "confidence": 0.92,
+      "needs_review": false,
+      "latency_s": 11.976
+    },
+    {
+      "alert_id": "ALT-0054",
+      "is_suspicious": true,
+      "typology": "TYP-HIGH_RISK_GEO",
+      "recommendation": "ESCALATE",
+      "confidence": 0.95,
+      "needs_review": false,
+      "latency_s": 8.918
+    },
+    {
+      "alert_id": "ALT-0055",
+      "is_suspicious": false,
+      "typology": null,
+      "recommendation": "ESCALATE",
+      "confidence": 0.78,
+      "needs_review": false,
+      "latency_s": 7.755
+    },
+    {
+      "alert_id": "ALT-0056",
+      "is_suspicious": false,
+      "typology": null,
+      "recommendation": "ESCALATE",
+      "confidence": 0.92,
+      "needs_review": false,
+      "latency_s": 9.633
+    },
+    {
+      "alert_id": "ALT-0057",
+      "is_suspicious": false,
+      "typology": null,
+      "recommendation": "ESCALATE",
+      "confidence": 0.92,
+      "needs_review": false,
+      "latency_s": 12.798
+    }
+  ]
+}

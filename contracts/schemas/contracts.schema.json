@@ -1,0 +1,1745 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://amlcp.example/contracts.schema.json",
+  "title": "AML alert investigation copilot contracts",
+  "$defs": {
+    "CustomerId": {
+      "type": "string",
+      "pattern": "^CUST-\\d{4}$"
+    },
+    "AccountId": {
+      "type": "string",
+      "pattern": "^ACC-\\d{5}$"
+    },
+    "CounterpartyId": {
+      "type": "string",
+      "pattern": "^CP-\\d{5}$"
+    },
+    "TransactionId": {
+      "type": "string",
+      "pattern": "^TXN-\\d{7}$"
+    },
+    "AlertId": {
+      "type": "string",
+      "pattern": "^ALT-\\d{4}$"
+    },
+    "TypologyId": {
+      "type": "string",
+      "pattern": "^TYP-[A-Z_]+$"
+    },
+    "RecordId": {
+      "description": "Any record ID. Used for citations and evidence_ids. MEDIA-nnnn article IDs are valid citations.",
+      "anyOf": [
+        {
+          "$ref": "#/$defs/CustomerId"
+        },
+        {
+          "$ref": "#/$defs/AccountId"
+        },
+        {
+          "$ref": "#/$defs/CounterpartyId"
+        },
+        {
+          "$ref": "#/$defs/TransactionId"
+        },
+        {
+          "$ref": "#/$defs/AlertId"
+        },
+        {
+          "$ref": "#/$defs/TypologyId"
+        },
+        {
+          "$ref": "#/$defs/MediaId"
+        }
+      ]
+    },
+    "MediaId": {
+      "type": "string",
+      "pattern": "^MEDIA-\\d{4}$"
+    },
+    "Date": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "Timestamp": {
+      "description": "UTC, YYYY-MM-DDTHH:MM:SSZ",
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+    },
+    "DateOrTimestamp": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Date"
+        },
+        {
+          "$ref": "#/$defs/Timestamp"
+        }
+      ]
+    },
+    "Sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "Score": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "Recommendation": {
+      "enum": [
+        "ESCALATE",
+        "CLOSE"
+      ]
+    },
+    "Country": {
+      "type": "string",
+      "pattern": "^[A-Z]{2}$"
+    },
+    "Customer": {
+      "type": "object",
+      "properties": {
+        "customer_id": {
+          "$ref": "#/$defs/CustomerId"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "segment": {
+          "enum": [
+            "retail",
+            "business",
+            "private"
+          ]
+        },
+        "risk_rating": {
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ]
+        },
+        "country": {
+          "$ref": "#/$defs/Country"
+        },
+        "occupation": {
+          "type": "string"
+        },
+        "declared_income": {
+          "type": "number",
+          "minimum": 0
+        },
+        "onboarding_date": {
+          "$ref": "#/$defs/Date"
+        }
+      },
+      "required": [
+        "customer_id",
+        "name",
+        "segment",
+        "risk_rating",
+        "country",
+        "occupation",
+        "declared_income",
+        "onboarding_date"
+      ],
+      "additionalProperties": false
+    },
+    "Account": {
+      "type": "object",
+      "properties": {
+        "account_id": {
+          "$ref": "#/$defs/AccountId"
+        },
+        "customer_id": {
+          "$ref": "#/$defs/CustomerId"
+        },
+        "type": {
+          "enum": [
+            "checking",
+            "savings",
+            "business"
+          ]
+        },
+        "open_date": {
+          "$ref": "#/$defs/Date"
+        },
+        "status": {
+          "enum": [
+            "open",
+            "closed",
+            "frozen"
+          ]
+        }
+      },
+      "required": [
+        "account_id",
+        "customer_id",
+        "type",
+        "open_date",
+        "status"
+      ],
+      "additionalProperties": false
+    },
+    "Counterparty": {
+      "type": "object",
+      "properties": {
+        "counterparty_id": {
+          "$ref": "#/$defs/CounterpartyId"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "country": {
+          "$ref": "#/$defs/Country"
+        },
+        "type": {
+          "enum": [
+            "individual",
+            "business"
+          ]
+        },
+        "is_internal": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "counterparty_id",
+        "name",
+        "country",
+        "type",
+        "is_internal"
+      ],
+      "additionalProperties": false
+    },
+    "Transaction": {
+      "type": "object",
+      "properties": {
+        "txn_id": {
+          "$ref": "#/$defs/TransactionId"
+        },
+        "account_id": {
+          "$ref": "#/$defs/AccountId"
+        },
+        "counterparty_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CounterpartyId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "amount": {
+          "type": "number",
+          "minimum": 0
+        },
+        "currency": {
+          "const": "USD"
+        },
+        "direction": {
+          "enum": [
+            "in",
+            "out"
+          ]
+        },
+        "channel": {
+          "enum": [
+            "cash",
+            "wire",
+            "ach",
+            "card",
+            "internal"
+          ]
+        },
+        "country": {
+          "$ref": "#/$defs/Country"
+        },
+        "timestamp": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "memo": {
+          "type": "string",
+          "maxLength": 140
+        }
+      },
+      "required": [
+        "txn_id",
+        "account_id",
+        "counterparty_id",
+        "amount",
+        "currency",
+        "direction",
+        "channel",
+        "country",
+        "timestamp",
+        "memo"
+      ],
+      "additionalProperties": false
+    },
+    "Alert": {
+      "type": "object",
+      "properties": {
+        "alert_id": {
+          "$ref": "#/$defs/AlertId"
+        },
+        "customer_id": {
+          "$ref": "#/$defs/CustomerId"
+        },
+        "rule": {
+          "enum": [
+            "STRUCTURING",
+            "RAPID_MOVEMENT",
+            "HIGH_RISK_GEO",
+            "FAN_IN_OUT",
+            "ROUND_TRIP",
+            "PROFILE_MISMATCH"
+          ]
+        },
+        "window_start": {
+          "$ref": "#/$defs/DateOrTimestamp"
+        },
+        "window_end": {
+          "$ref": "#/$defs/DateOrTimestamp"
+        },
+        "score": {
+          "$ref": "#/$defs/Score"
+        },
+        "created_at": {
+          "$ref": "#/$defs/Timestamp"
+        }
+      },
+      "required": [
+        "alert_id",
+        "customer_id",
+        "rule",
+        "window_start",
+        "window_end",
+        "score",
+        "created_at"
+      ],
+      "additionalProperties": false
+    },
+    "Label": {
+      "type": "object",
+      "properties": {
+        "alert_id": {
+          "$ref": "#/$defs/AlertId"
+        },
+        "is_suspicious": {
+          "type": "boolean"
+        },
+        "typology": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TypologyId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "alert_id",
+        "is_suspicious",
+        "typology"
+      ],
+      "additionalProperties": false
+    },
+    "Signal": {
+      "type": "object",
+      "properties": {
+        "signal": {
+          "enum": [
+            "sub_threshold_cash",
+            "round_amounts",
+            "velocity_spike",
+            "pass_through",
+            "fan_in",
+            "fan_out",
+            "high_risk_country",
+            "income_mismatch",
+            "adverse_media"
+          ]
+        },
+        "severity": {
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ]
+        },
+        "value": {
+          "type": "number"
+        },
+        "threshold": {
+          "type": "number"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "record_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RecordId"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "signal",
+        "severity",
+        "value",
+        "threshold",
+        "description",
+        "record_ids"
+      ],
+      "additionalProperties": false
+    },
+    "TypologyHit": {
+      "type": "object",
+      "properties": {
+        "typology_id": {
+          "$ref": "#/$defs/TypologyId"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "score": {
+          "type": "number",
+          "minimum": 0
+        },
+        "excerpt": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "typology_id",
+        "title",
+        "score",
+        "excerpt"
+      ],
+      "additionalProperties": false
+    },
+    "CounterpartyEdge": {
+      "type": "object",
+      "properties": {
+        "counterparty_id": {
+          "$ref": "#/$defs/CounterpartyId"
+        },
+        "direction": {
+          "enum": [
+            "in",
+            "out"
+          ]
+        },
+        "txn_count": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "total_amount": {
+          "type": "number",
+          "minimum": 0
+        },
+        "txn_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/TransactionId"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "counterparty_id",
+        "direction",
+        "txn_count",
+        "total_amount",
+        "txn_ids"
+      ],
+      "additionalProperties": false
+    },
+    "GetAlertParams": {
+      "type": "object",
+      "properties": {
+        "alert_id": {
+          "$ref": "#/$defs/AlertId"
+        }
+      },
+      "required": [
+        "alert_id"
+      ],
+      "additionalProperties": false
+    },
+    "GetCustomerParams": {
+      "type": "object",
+      "properties": {
+        "customer_id": {
+          "$ref": "#/$defs/CustomerId"
+        }
+      },
+      "required": [
+        "customer_id"
+      ],
+      "additionalProperties": false
+    },
+    "GetTransactionsParams": {
+      "type": "object",
+      "properties": {
+        "customer_id": {
+          "$ref": "#/$defs/CustomerId"
+        },
+        "window_start": {
+          "$ref": "#/$defs/DateOrTimestamp"
+        },
+        "window_end": {
+          "$ref": "#/$defs/DateOrTimestamp"
+        },
+        "lookback_days": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "customer_id",
+        "window_start",
+        "window_end"
+      ],
+      "additionalProperties": false
+    },
+    "GetCounterpartiesParams": {
+      "type": "object",
+      "properties": {
+        "customer_id": {
+          "$ref": "#/$defs/CustomerId"
+        },
+        "window_start": {
+          "$ref": "#/$defs/DateOrTimestamp"
+        },
+        "window_end": {
+          "$ref": "#/$defs/DateOrTimestamp"
+        },
+        "lookback_days": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "customer_id",
+        "window_start",
+        "window_end"
+      ],
+      "additionalProperties": false
+    },
+    "ComputeSignalsParams": {
+      "type": "object",
+      "properties": {
+        "alert_id": {
+          "$ref": "#/$defs/AlertId"
+        },
+        "lookback_days": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "dispositions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/MediaDispositionRef"
+          },
+          "maxItems": 500
+        }
+      },
+      "required": [
+        "alert_id"
+      ],
+      "additionalProperties": false
+    },
+    "SearchTypologiesParams": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "minLength": 1
+        },
+        "top_k": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "query"
+      ],
+      "additionalProperties": false
+    },
+    "GetCustomerData": {
+      "type": "object",
+      "properties": {
+        "customer": {
+          "$ref": "#/$defs/Customer"
+        },
+        "accounts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Account"
+          }
+        }
+      },
+      "required": [
+        "customer",
+        "accounts"
+      ],
+      "additionalProperties": false
+    },
+    "GetTransactionsData": {
+      "type": "object",
+      "properties": {
+        "transactions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Transaction"
+          },
+          "maxItems": 500
+        },
+        "truncated": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "transactions",
+        "truncated"
+      ],
+      "additionalProperties": false
+    },
+    "GetCounterpartiesData": {
+      "type": "object",
+      "properties": {
+        "counterparties": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Counterparty"
+          }
+        },
+        "edges": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/CounterpartyEdge"
+          }
+        }
+      },
+      "required": [
+        "counterparties",
+        "edges"
+      ],
+      "additionalProperties": false
+    },
+    "ComputeSignalsData": {
+      "type": "object",
+      "properties": {
+        "signals": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Signal"
+          }
+        }
+      },
+      "required": [
+        "signals"
+      ],
+      "additionalProperties": false
+    },
+    "SearchTypologiesData": {
+      "type": "object",
+      "properties": {
+        "hits": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/TypologyHit"
+          }
+        }
+      },
+      "required": [
+        "hits"
+      ],
+      "additionalProperties": false
+    },
+    "MediaDispositionRef": {
+      "type": "object",
+      "properties": {
+        "party_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CustomerId"
+            },
+            {
+              "$ref": "#/$defs/CounterpartyId"
+            }
+          ]
+        },
+        "article_id": {
+          "$ref": "#/$defs/MediaId"
+        },
+        "disposition": {
+          "enum": [
+            "true_match",
+            "false_positive"
+          ]
+        }
+      },
+      "required": [
+        "party_id",
+        "article_id",
+        "disposition"
+      ],
+      "additionalProperties": false
+    },
+    "MediaMatch": {
+      "type": "object",
+      "properties": {
+        "article_id": {
+          "$ref": "#/$defs/MediaId"
+        },
+        "party_kind": {
+          "enum": [
+            "customer",
+            "counterparty"
+          ]
+        },
+        "party_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CustomerId"
+            },
+            {
+              "$ref": "#/$defs/CounterpartyId"
+            }
+          ]
+        },
+        "match_type": {
+          "enum": [
+            "id",
+            "exact",
+            "possible"
+          ]
+        },
+        "strength": {
+          "enum": [
+            "strong",
+            "moderate",
+            "weak"
+          ]
+        },
+        "reason_code": {
+          "enum": [
+            "same_id",
+            "same_name",
+            "middle_name",
+            "name_subset"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "country_check": {
+          "enum": [
+            "same",
+            "different",
+            "unknown",
+            "not_applicable"
+          ]
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "published": {
+          "$ref": "#/$defs/Date"
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1
+        },
+        "headline": {
+          "type": "string",
+          "minLength": 1
+        },
+        "disposition": {
+          "anyOf": [
+            {
+              "enum": [
+                "true_match",
+                "false_positive"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "article_id",
+        "party_kind",
+        "party_id",
+        "match_type",
+        "strength",
+        "reason_code",
+        "reason",
+        "country_check",
+        "source",
+        "published",
+        "category",
+        "headline",
+        "disposition"
+      ],
+      "additionalProperties": false
+    },
+    "MediaSummary": {
+      "type": "object",
+      "properties": {
+        "total": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "open": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "true_match": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "false_positive": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "strongest_match_type": {
+          "anyOf": [
+            {
+              "enum": [
+                "id",
+                "exact",
+                "possible"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "strongest_strength": {
+          "anyOf": [
+            {
+              "enum": [
+                "strong",
+                "moderate",
+                "weak"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "total",
+        "open",
+        "true_match",
+        "false_positive",
+        "strongest_match_type",
+        "strongest_strength"
+      ],
+      "additionalProperties": false
+    },
+    "ScreenMediaParams": {
+      "type": "object",
+      "properties": {
+        "alert_id": {
+          "$ref": "#/$defs/AlertId"
+        },
+        "lookback_days": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 365
+        },
+        "dispositions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/MediaDispositionRef"
+          },
+          "maxItems": 500
+        }
+      },
+      "required": [
+        "alert_id"
+      ],
+      "additionalProperties": false
+    },
+    "ScreenMediaData": {
+      "type": "object",
+      "properties": {
+        "matches": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/MediaMatch"
+          }
+        },
+        "summary": {
+          "$ref": "#/$defs/MediaSummary"
+        }
+      },
+      "required": [
+        "matches",
+        "summary"
+      ],
+      "additionalProperties": false
+    },
+    "ToolRequest": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "enum": [
+            "get_alert",
+            "get_customer",
+            "get_transactions",
+            "get_counterparties",
+            "compute_signals",
+            "search_typologies",
+            "screen_media"
+          ]
+        },
+        "params": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "action",
+        "params"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "action": {
+                "const": "get_alert"
+              }
+            },
+            "required": [
+              "action"
+            ]
+          },
+          "then": {
+            "properties": {
+              "params": {
+                "$ref": "#/$defs/GetAlertParams"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "action": {
+                "const": "get_customer"
+              }
+            },
+            "required": [
+              "action"
+            ]
+          },
+          "then": {
+            "properties": {
+              "params": {
+                "$ref": "#/$defs/GetCustomerParams"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "action": {
+                "const": "get_transactions"
+              }
+            },
+            "required": [
+              "action"
+            ]
+          },
+          "then": {
+            "properties": {
+              "params": {
+                "$ref": "#/$defs/GetTransactionsParams"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "action": {
+                "const": "get_counterparties"
+              }
+            },
+            "required": [
+              "action"
+            ]
+          },
+          "then": {
+            "properties": {
+              "params": {
+                "$ref": "#/$defs/GetCounterpartiesParams"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "action": {
+                "const": "compute_signals"
+              }
+            },
+            "required": [
+              "action"
+            ]
+          },
+          "then": {
+            "properties": {
+              "params": {
+                "$ref": "#/$defs/ComputeSignalsParams"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "action": {
+                "const": "search_typologies"
+              }
+            },
+            "required": [
+              "action"
+            ]
+          },
+          "then": {
+            "properties": {
+              "params": {
+                "$ref": "#/$defs/SearchTypologiesParams"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "action": {
+                "const": "screen_media"
+              }
+            },
+            "required": [
+              "action"
+            ]
+          },
+          "then": {
+            "properties": {
+              "params": {
+                "$ref": "#/$defs/ScreenMediaParams"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "ToolError": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "enum": [
+            "NOT_FOUND",
+            "INVALID_REQUEST",
+            "BACKEND_ERROR"
+          ]
+        },
+        "message": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "additionalProperties": false
+    },
+    "ToolResponse": {
+      "type": "object",
+      "properties": {
+        "ok": {
+          "type": "boolean"
+        },
+        "action": {
+          "enum": [
+            "get_alert",
+            "get_customer",
+            "get_transactions",
+            "get_counterparties",
+            "compute_signals",
+            "search_typologies",
+            "screen_media"
+          ]
+        },
+        "data": {
+          "anyOf": [
+            {
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "error": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ToolError"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "ok",
+        "action",
+        "data",
+        "error"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "ok": {
+                "const": true
+              }
+            },
+            "required": [
+              "ok"
+            ]
+          },
+          "then": {
+            "properties": {
+              "data": {
+                "type": "object"
+              },
+              "error": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "ok": {
+                "const": false
+              }
+            },
+            "required": [
+              "ok"
+            ]
+          },
+          "then": {
+            "properties": {
+              "data": {
+                "type": "null"
+              },
+              "error": {
+                "$ref": "#/$defs/ToolError"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "ok": {
+                "const": true
+              },
+              "action": {
+                "const": "get_alert"
+              }
+            },
+            "required": [
+              "ok",
+              "action"
+            ]
+          },
+          "then": {
+            "properties": {
+              "data": {
+                "$ref": "#/$defs/Alert"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "ok": {
+                "const": true
+              },
+              "action": {
+                "const": "get_customer"
+              }
+            },
+            "required": [
+              "ok",
+              "action"
+            ]
+          },
+          "then": {
+            "properties": {
+              "data": {
+                "$ref": "#/$defs/GetCustomerData"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "ok": {
+                "const": true
+              },
+              "action": {
+                "const": "get_transactions"
+              }
+            },
+            "required": [
+              "ok",
+              "action"
+            ]
+          },
+          "then": {
+            "properties": {
+              "data": {
+                "$ref": "#/$defs/GetTransactionsData"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "ok": {
+                "const": true
+              },
+              "action": {
+                "const": "get_counterparties"
+              }
+            },
+            "required": [
+              "ok",
+              "action"
+            ]
+          },
+          "then": {
+            "properties": {
+              "data": {
+                "$ref": "#/$defs/GetCounterpartiesData"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "ok": {
+                "const": true
+              },
+              "action": {
+                "const": "compute_signals"
+              }
+            },
+            "required": [
+              "ok",
+              "action"
+            ]
+          },
+          "then": {
+            "properties": {
+              "data": {
+                "$ref": "#/$defs/ComputeSignalsData"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "ok": {
+                "const": true
+              },
+              "action": {
+                "const": "search_typologies"
+              }
+            },
+            "required": [
+              "ok",
+              "action"
+            ]
+          },
+          "then": {
+            "properties": {
+              "data": {
+                "$ref": "#/$defs/SearchTypologiesData"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "ok": {
+                "const": true
+              },
+              "action": {
+                "const": "screen_media"
+              }
+            },
+            "required": [
+              "ok",
+              "action"
+            ]
+          },
+          "then": {
+            "properties": {
+              "data": {
+                "$ref": "#/$defs/ScreenMediaData"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "NarrativeSentence": {
+      "type": "object",
+      "properties": {
+        "sentence": {
+          "type": "string",
+          "minLength": 1
+        },
+        "citations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RecordId"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "sentence",
+        "citations"
+      ],
+      "additionalProperties": false
+    },
+    "TypologyScore": {
+      "type": "object",
+      "properties": {
+        "typology_id": {
+          "$ref": "#/$defs/TypologyId"
+        },
+        "score": {
+          "$ref": "#/$defs/Score"
+        }
+      },
+      "required": [
+        "typology_id",
+        "score"
+      ],
+      "additionalProperties": false
+    },
+    "LLMDraft": {
+      "type": "object",
+      "properties": {
+        "recommendation": {
+          "$ref": "#/$defs/Recommendation"
+        },
+        "confidence": {
+          "$ref": "#/$defs/Score"
+        },
+        "typologies": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/TypologyScore"
+          }
+        },
+        "narrative": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/NarrativeSentence"
+          },
+          "minItems": 1,
+          "maxItems": 15
+        }
+      },
+      "required": [
+        "recommendation",
+        "confidence",
+        "typologies",
+        "narrative"
+      ],
+      "additionalProperties": false
+    },
+    "ValidationInfo": {
+      "type": "object",
+      "properties": {
+        "passed": {
+          "type": "boolean"
+        },
+        "retries": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "fallback": {
+          "type": "boolean"
+        },
+        "errors": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "passed",
+        "retries",
+        "fallback",
+        "errors"
+      ],
+      "additionalProperties": false
+    },
+    "InvestigationResult": {
+      "type": "object",
+      "properties": {
+        "alert_id": {
+          "$ref": "#/$defs/AlertId"
+        },
+        "recommendation": {
+          "$ref": "#/$defs/Recommendation"
+        },
+        "confidence": {
+          "$ref": "#/$defs/Score"
+        },
+        "needs_review": {
+          "type": "boolean"
+        },
+        "review_reasons": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "LOW_CONFIDENCE",
+              "VALIDATION_FALLBACK",
+              "RECALL_RULE_OVERRIDE",
+              "PROVIDER_ERROR",
+              "ADVERSE_MEDIA_REVIEW"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "typologies": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/TypologyScore"
+          }
+        },
+        "signals": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Signal"
+          }
+        },
+        "narrative": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/NarrativeSentence"
+          },
+          "minItems": 1,
+          "maxItems": 15
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RecordId"
+          },
+          "uniqueItems": true
+        },
+        "provider": {
+          "type": "string"
+        },
+        "model_id": {
+          "type": "string"
+        },
+        "prompt_version": {
+          "type": "string"
+        },
+        "validation": {
+          "$ref": "#/$defs/ValidationInfo"
+        },
+        "created_at": {
+          "$ref": "#/$defs/Timestamp"
+        }
+      },
+      "required": [
+        "alert_id",
+        "recommendation",
+        "confidence",
+        "needs_review",
+        "review_reasons",
+        "typologies",
+        "signals",
+        "narrative",
+        "evidence_ids",
+        "provider",
+        "model_id",
+        "prompt_version",
+        "validation",
+        "created_at"
+      ],
+      "additionalProperties": false
+    },
+    "AnalystDecision": {
+      "type": "object",
+      "properties": {
+        "alert_id": {
+          "$ref": "#/$defs/AlertId"
+        },
+        "decision": {
+          "$ref": "#/$defs/Recommendation"
+        },
+        "agrees_with_copilot": {
+          "type": "boolean"
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "investigation_hash": {
+          "$ref": "#/$defs/Sha256"
+        }
+      },
+      "required": [
+        "alert_id",
+        "decision",
+        "agrees_with_copilot",
+        "investigation_hash"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "agrees_with_copilot": {
+                "const": false
+              }
+            },
+            "required": [
+              "agrees_with_copilot"
+            ]
+          },
+          "then": {
+            "required": [
+              "reason"
+            ]
+          }
+        }
+      ]
+    },
+    "MediaDisposition": {
+      "type": "object",
+      "properties": {
+        "alert_id": {
+          "$ref": "#/$defs/AlertId"
+        },
+        "party_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CustomerId"
+            },
+            {
+              "$ref": "#/$defs/CounterpartyId"
+            }
+          ]
+        },
+        "article_id": {
+          "$ref": "#/$defs/MediaId"
+        },
+        "disposition": {
+          "enum": [
+            "true_match",
+            "false_positive"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "match_type": {
+          "enum": [
+            "id",
+            "exact",
+            "possible"
+          ]
+        },
+        "strength": {
+          "enum": [
+            "strong",
+            "moderate",
+            "weak"
+          ]
+        }
+      },
+      "required": [
+        "alert_id",
+        "party_id",
+        "article_id",
+        "disposition",
+        "reason",
+        "match_type",
+        "strength"
+      ],
+      "additionalProperties": false
+    },
+    "AuditEvent": {
+      "type": "object",
+      "properties": {
+        "seq": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "ts": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "event_type": {
+          "enum": [
+            "INVESTIGATION",
+            "ANALYST_DECISION",
+            "MEDIA_DISPOSITION"
+          ]
+        },
+        "alert_id": {
+          "$ref": "#/$defs/AlertId"
+        },
+        "actor": {
+          "type": "string",
+          "pattern": "^(copilot|analyst:.+)$"
+        },
+        "prompt_version": {
+          "type": "string"
+        },
+        "model_id": {
+          "type": "string"
+        },
+        "payload": {
+          "type": "object"
+        },
+        "payload_hash": {
+          "$ref": "#/$defs/Sha256"
+        },
+        "prev_hash": {
+          "$ref": "#/$defs/Sha256"
+        },
+        "hash": {
+          "$ref": "#/$defs/Sha256"
+        }
+      },
+      "required": [
+        "seq",
+        "ts",
+        "event_type",
+        "alert_id",
+        "actor",
+        "prompt_version",
+        "model_id",
+        "payload",
+        "payload_hash",
+        "prev_hash",
+        "hash"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "event_type": {
+                "const": "INVESTIGATION"
+              }
+            },
+            "required": [
+              "event_type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "payload": {
+                "$ref": "#/$defs/InvestigationResult"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "event_type": {
+                "const": "ANALYST_DECISION"
+              }
+            },
+            "required": [
+              "event_type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "payload": {
+                "$ref": "#/$defs/AnalystDecision"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "event_type": {
+                "const": "MEDIA_DISPOSITION"
+              }
+            },
+            "required": [
+              "event_type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "payload": {
+                "$ref": "#/$defs/MediaDisposition"
+              },
+              "actor": {
+                "pattern": "^analyst:.+$"
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

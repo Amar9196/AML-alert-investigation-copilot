@@ -1,0 +1,42 @@
+{
+  "matches": [
+    {
+      "article_id": "MEDIA-0001",
+      "party_kind": "customer",
+      "party_id": "CUST-0001",
+      "match_type": "id",
+      "strength": "strong",
+      "reason_code": "same_id",
+      "reason": "The party ID is listed as a subject of the article.",
+      "country_check": "not_applicable",
+      "source": "The Daily Ledger (mock)",
+      "published": "2026-03-14",
+      "category": "fraud",
+      "headline": "Fictional trader named in a made-up invoice fraud story",
+      "disposition": null
+    },
+    {
+      "article_id": "MEDIA-0006",
+      "party_kind": "counterparty",
+      "party_id": "CP-00001",
+      "match_type": "exact",
+      "strength": "weak",
+      "reason_code": "same_name",
+      "reason": "The name equals an article subject after ignoring case, punctuation and word order. Country differs, so the match is weak.",
+      "country_check": "different",
+      "source": "Harbor Business Wire (mock)",
+      "published": "2026-02-02",
+      "category": "money_laundering",
+      "headline": "Invented company named in a fictional laundering inquiry",
+      "disposition": "false_positive"
+    }
+  ],
+  "summary": {
+    "total": 2,
+    "open": 1,
+    "true_match": 0,
+    "false_positive": 1,
+    "strongest_match_type": "id",
+    "strongest_strength": "strong"
+  }
+}

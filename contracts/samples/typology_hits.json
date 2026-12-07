@@ -1,0 +1,16 @@
+{
+  "hits": [
+    {
+      "typology_id": "TYP-STRUCTURING",
+      "title": "Structuring",
+      "score": 7.4,
+      "excerpt": "Repeated cash deposits just below the reporting threshold, spread over several days."
+    },
+    {
+      "typology_id": "TYP-PROFILE_MISMATCH",
+      "title": "Profile mismatch",
+      "score": 2.1,
+      "excerpt": "Account activity that is out of line with the declared income or occupation."
+    }
+  ]
+}

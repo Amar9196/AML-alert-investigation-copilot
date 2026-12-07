@@ -1,0 +1,9 @@
+{
+  "alert_id": "ALT-0001",
+  "party_id": "CP-00001",
+  "article_id": "MEDIA-0006",
+  "disposition": "false_positive",
+  "reason": "Different date of birth and country; not the same person.",
+  "match_type": "possible",
+  "strength": "weak"
+}

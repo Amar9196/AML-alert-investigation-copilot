@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+.env
+*.zip
+*.pem
+data/full/
+.cache/
+audit_local/
+out.json
+payload.json
+.pytest_cache/
+
+.DS_Store
+*.log

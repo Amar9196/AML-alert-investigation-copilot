@@ -1,0 +1,2250 @@
+{
+  "ALT-0001": [
+    {
+      "description": "6 transactions in whole multiples of 1,000 USD, totalling 165,000.00 USD.",
+      "record_ids": [
+        "TXN-0010112",
+        "TXN-0010385",
+        "TXN-0010538",
+        "TXN-0011177",
+        "TXN-0011368",
+        "TXN-0011539"
+      ],
+      "severity": "high",
+      "signal": "round_amounts",
+      "threshold": 3.0,
+      "value": 6.0
+    },
+    {
+      "description": "Average daily volume in the window was 5,888.41 USD, 14.3 times the 411.48 USD per day of the prior 90 days.",
+      "record_ids": [
+        "TXN-0010538",
+        "TXN-0011539",
+        "TXN-0010385",
+        "TXN-0011177",
+        "TXN-0010112"
+      ],
+      "severity": "high",
+      "signal": "velocity_spike",
+      "threshold": 3.0,
+      "value": 14.31
+    },
+    {
+      "description": "Inbound turnover of 88,525.48 USD in the window is 11.1 times the monthly declared income of 8,008.33 USD.",
+      "record_ids": [
+        "TXN-0011539",
+        "TXN-0011177",
+        "TXN-0011368",
+        "TXN-0010287",
+        "TXN-0010603",
+        "TXN-0012837",
+        "TXN-0009922",
+        "TXN-0010025",
+        "TXN-0012450",
+        "TXN-0010867"
+      ],
+      "severity": "high",
+      "signal": "income_mismatch",
+      "threshold": 5.0,
+      "value": 11.05
+    }
+  ],
+  "ALT-0002": [
+    {
+      "description": "90% of an inbound credit was sent out again within 48 hours across 1 outbound payment(s).",
+      "record_ids": [
+        "TXN-0011632",
+        "TXN-0011704"
+      ],
+      "severity": "medium",
+      "signal": "pass_through",
+      "threshold": 0.8,
+      "value": 0.9
+    },
+    {
+      "description": "3 wire transfers totalling 98,203.81 USD involved high-risk countries (KP, SS).",
+      "record_ids": [
+        "TXN-0011632",
+        "TXN-0011704",
+        "TXN-0011862"
+      ],
+      "severity": "medium",
+      "signal": "high_risk_country",
+      "threshold": 2.0,
+      "value": 3.0
+    }
+  ],
+  "ALT-0003": [
+    {
+      "description": "Average daily volume in the window was 2,003.57 USD, 5.6 times the 355.77 USD per day of the prior 90 days.",
+      "record_ids": [
+        "TXN-0015082",
+        "TXN-0015155",
+        "TXN-0014247",
+        "TXN-0014701",
+        "TXN-0014872"
+      ],
+      "severity": "medium",
+      "signal": "velocity_spike",
+      "threshold": 3.0,
+      "value": 5.63
+    },
+    {
+      "description": "The account received funds from 13 different counterparties in the window, totalling 29,853.76 USD.",
+      "record_ids": [
+        "TXN-0012880",
+        "TXN-0013101",
+        "TXN-0013764",
+        "TXN-0013773",
+        "TXN-0013902",
+        "TXN-0013974",
+        "TXN-0014168",
+        "TXN-0014247",
+        "TXN-0014440",
+        "TXN-0014616",
+        "TXN-0014648",
+        "TXN-0014701",
+        "TXN-0014794",
+        "TXN-0014872",
+        "TXN-0014895"
+      ],
+      "severity": "low",
+      "signal": "fan_in",
+      "threshold": 10.0,
+      "value": 13.0
+    }
+  ],
+  "ALT-0004": [
+    {
+      "description": "4 cash deposits between 8,177.75 and 9,575.34 USD within 10 days, each under the 10,000.00 USD threshold, totalling 36,462.19 USD.",
+      "record_ids": [
+        "TXN-0006180",
+        "TXN-0006244",
+        "TXN-0006551",
+        "TXN-0007158"
+      ],
+      "severity": "low",
+      "signal": "sub_threshold_cash",
+      "threshold": 3.0,
+      "value": 4.0
+    },
+    {
+      "description": "Average daily volume in the window was 1,435.70 USD, 5.5 times the 262.32 USD per day of the prior 49 days.",
+      "record_ids": [
+        "TXN-0006180",
+        "TXN-0006244",
+        "TXN-0006551",
+        "TXN-0007158",
+        "TXN-0006995"
+      ],
+      "severity": "medium",
+      "signal": "velocity_spike",
+      "threshold": 3.0,
+      "value": 5.47
+    },
+    {
+      "description": "Inbound turnover of 41,345.28 USD in the window is 7.4 times the monthly declared income of 5,616.67 USD.",
+      "record_ids": [
+        "TXN-0006180",
+        "TXN-0006244",
+        "TXN-0006551",
+        "TXN-0007158",
+        "TXN-0006995",
+        "TXN-0005472",
+        "TXN-0006671",
+        "TXN-0006887",
+        "TXN-0006710",
+        "TXN-0006165"
+      ],
+      "severity": "low",
+      "signal": "income_mismatch",
+      "threshold": 5.0,
+      "value": 7.36
+    }
+  ],
+  "ALT-0005": [
+    {
+      "description": "Average daily volume in the window was 7,515.33 USD, 27.7 times the 271.49 USD per day of the prior 76 days.",
+      "record_ids": [
+        "TXN-0010557",
+        "TXN-0010647",
+        "TXN-0010718",
+        "TXN-0009636",
+        "TXN-0009246"
+      ],
+      "severity": "high",
+      "signal": "velocity_spike",
+      "threshold": 3.0,
+      "value": 27.68
+    },
+    {
+      "description": "84% of an inbound credit was sent out again within 48 hours across 2 outbound payment(s).",
+      "record_ids": [
+        "TXN-0010557",
+        "TXN-0010647",
+        "TXN-0010718"
+      ],
+      "severity": "medium",
+      "signal": "pass_through",
+      "threshold": 0.8,
+      "value": 0.84
+    },
+    {
+      "description": "Inbound turnover of 122,589.88 USD in the window is 23.5 times the monthly declared income of 5,216.67 USD.",
+      "record_ids": [
+        "TXN-0010557",
+        "TXN-0009636",
+        "TXN-0009246",
+        "TXN-0008928",
+        "TXN-0009078",
+        "TXN-0010304",
+        "TXN-0010485",
+        "TXN-0008934"
+      ],
+      "severity": "high",
+      "signal": "income_mismatch",
+      "threshold": 5.0,
+      "value": 23.5
+    }
+  ],
+  "ALT-0006": [
+    {
+      "description": "6 cash deposits between 8,021.91 and 9,859.90 USD within 9 days, each under the 10,000.00 USD threshold, totalling 54,909.34 USD.",
+      "record_ids": [
+        "TXN-0015587",
+        "TXN-0015686",
+        "TXN-0015755",
+        "TXN-0016136",
+        "TXN-0016337",
+        "TXN-0016545"
+      ],
+      "severity": "high",
+      "signal": "sub_threshold_cash",
+      "threshold": 3.0,
+      "value": 6.0
+    },
+    {
+      "description": "Average daily volume in the window was 3,413.31 USD, 13.7 times the 249.18 USD per day of the prior 90 days.",
+      "record_ids": [
+        "TXN-0016688",
+        "TXN-0015686",
+        "TXN-0016545",
+        "TXN-0015755",
+        "TXN-0016136"
+      ],
+      "severity": "high",
+      "signal": "velocity_spike",
+      "threshold": 3.0,
+      "value": 13.7
+    },
+    {
+      "description": "Inbound turnover of 60,187.64 USD in the window is 11.8 times the monthly declared income of 5,116.67 USD.",
+      "record_ids": [
+        "TXN-0015686",
+        "TXN-0016545",
+        "TXN-0015755",
+        "TXN-0016136",
+        "TXN-0016337",
+        "TXN-0015587",
+        "TXN-0015984",
+        "TXN-0016583",
+        "TXN-0016767",
+        "TXN-0014101"
+      ],
+      "severity": "high",
+      "signal": "income_mismatch",
+      "threshold": 5.0,
+      "value": 11.76
+    }
+  ],
+  "ALT-0007": [
+    {
+      "description": "4 cash deposits between 8,026.47 and 8,612.75 USD within 7 days, each under the 10,000.00 USD threshold, totalling 33,277.00 USD.",
+      "record_ids": [
+        "TXN-0009436",
+        "TXN-0009543",
+        "TXN-0009723",
+        "TXN-0010102"
+      ],
+      "severity": "low",
+      "signal": "sub_threshold_cash",
+      "threshold": 3.0,
+      "value": 4.0
+    }
+  ],
+  "ALT-0008": [
+    {
+      "description": "Average daily volume in the window was 709.86 USD, 5.0 times the 141.11 USD per day of the prior 89 days.",
+      "record_ids": [
+        "TXN-0010479",
+        "TXN-0009808",
+        "TXN-0009353",
+        "TXN-0011001",
+        "TXN-0011443"
+      ],
+      "severity": "medium",
+      "signal": "velocity_spike",
+      "threshold": 3.0,
+      "value": 5.03
+    },
+    {
+      "description": "Inbound turnover of 20,042.29 USD in the window is 7.8 times the monthly declared income of 2,558.33 USD.",
+      "record_ids": [
+        "TXN-0010479",
+        "TXN-0009808",
+        "TXN-0009353",
+        "TXN-0009813",
+        "TXN-0010047"
+      ],
+      "severity": "medium",
+      "signal": "income_mismatch",
+      "threshold": 5.0,
+      "value": 7.83
+    }
+  ],
+  "ALT-0009": [
+    {
+      "description": "4 transactions in whole multiples of 1,000 USD, totalling 117,000.00 USD.",
+      "record_ids": [
+        "TXN-0016462",
+        "TXN-0016626",
+        "TXN-0017553",
+        "TXN-0017606"
+      ],
+      "severity": "low",
+      "signal": "round_amounts",
+      "threshold": 3.0,
+      "value": 4.0
+    },
+    {
+      "description": "Average daily volume in the window was 4,324.01 USD, 13.5 times the 319.72 USD per day of the prior 90 days.",
+      "record_ids": [
+        "TXN-0016462",
+        "TXN-0017606",
+        "TXN-0016626",
+        "TXN-0017553",
+        "TXN-0016835"
+      ],
+      "severity": "high",
+      "signal": "velocity_spike",
+      "threshold": 3.0,
+      "value": 13.52
+    },
+    {
+      "description": "Inbound turnover of 61,646.07 USD in the window is 8.0 times the monthly declared income of 7,666.67 USD.",
+      "record_ids": [
+        "TXN-0017606",
+        "TXN-0017553",
+        "TXN-0016835",
+        "TXN-0017697",
+        "TXN-0017458",
+        "TXN-0017155",
+        "TXN-0018073"
+      ],
+      "severity": "medium",
+      "signal": "income_mismatch",
+      "threshold": 5.0,
+      "value": 8.04
+    }
+  ],
+  "ALT-0010": [
+    {
+      "description": "4 transactions in whole multiples of 1,000 USD, totalling 116,000.00 USD.",
+      "record_ids": [
+        "TXN-0015693",
+        "TXN-0015905",
+        "TXN-0016569",
+        "TXN-0016875"
+      ],
+      "severity": "low",
+      "signal": "round_amounts",
+      "threshold": 3.0,
+      "value": 4.0
+    },
+    {
+      "description": "Average daily volume in the window was 4,441.23 USD, 16.6 times the 267.36 USD per day of the prior 90 days.",
+      "record_ids": [
+        "TXN-0015693",
+        "TXN-0015905",
+        "TXN-0016569",
+        "TXN-0016875",
+        "TXN-0017938"
+      ],
+      "severity": "high",
+      "signal": "velocity_spike",
+      "threshold": 3.0,
+      "value": 16.61
+    },
+    {
+      "description": "Inbound turnover of 68,881.80 USD in the window is 8.3 times the monthly declared income of 8,291.67 USD.",
+      "record_ids": [
+        "TXN-0016569",
+        "TXN-0016875",
+        "TXN-0017938",
+        "TXN-0015535",
+        "TXN-0018302",
+        "TXN-0017754",
+        "TXN-0016572",
+        "TXN-0017989",
+        "TXN-0017064",
+        "TXN-0017417"
+      ],
+      "severity": "medium",
+      "signal": "income_mismatch",
+      "threshold": 5.0,
+      "value": 8.31
+    }
+  ],
+  "ALT-0011": [
+    {
+      "description": "12 cash deposits between 8,078.40 and 9,329.70 USD within 13 days, each under the 10,000.00 USD threshold, totalling 104,146.37 USD.",
+      "record_ids": [
+        "TXN-0006268",
+        "TXN-0006399",
+        "TXN-0006483",
+        "TXN-0006566",
+        "TXN-0006601",
+        "TXN-0006762",
+        "TXN-0006854",
+        "TXN-0007002",
+        "TXN-0007083",
+        "TXN-0007236",
+        "TXN-0007495",
+        "TXN-0007610"
+      ],
+      "severity": "high",
+      "signal": "sub_threshold_cash",
+      "threshold": 3.0,
+      "value": 12.0
+    },
+    {
+      "description": "Average daily volume in the window was 8,282.52 USD, 4.8 times the 1,728.56 USD per day of the prior 56 days.",
+      "record_ids": [
+        "TXN-0007780",
+        "TXN-0007495",
+        "TXN-0006483",
+        "TXN-0006268",
+        "TXN-0007002"
+      ],
+      "severity": "medium",
+      "signal": "velocity_spike",
+      "threshold": 3.0,
+      "value": 4.79
+    }
+  ],
+  "ALT-0012": [
+    {
+      "description": "Average daily volume in the window was 3,300.95 USD, 10.2 times the 324.05 USD per day of the prior 89 days.",
+      "record_ids": [
+        "TXN-0010772",
+        "TXN-0009976",
+        "TXN-0009824",
+        "TXN-0010231",
+        "TXN-0009457"
+      ],
+      "severity": "high",
+      "signal": "velocity_spike",
+      "threshold": 3.0,
+      "value": 10.19
+    },
+    {
+      "description": "The account received funds from 18 different counterparties in the window, totalling 50,340.52 USD.",
+      "record_ids": [
+        "TXN-0009457",
+        "TXN-0009460",
+        "TXN-0009559",
+        "TXN-0009562",
+        "TXN-0009658",
+        "TXN-0009692",
+        "TXN-0009693",
+        "TXN-0009824",
+        "TXN-0009836",
+        "TXN-0009976",
+        "TXN-0009991",
+        "TXN-0010085",
+        "TXN-0010184",
+        "TXN-0010231",
+        "TXN-0010359",
+        "TXN-0010556",
+        "TXN-0010587",
+        "TXN-0011166"
+      ],
+      "severity": "medium",
+      "signal": "fan_in",
+      "threshold": 10.0,
+      "value": 18.0
+    },
+    {
+      "description": "Inbound turnover of 50,340.52 USD in the window is 6.9 times the monthly declared income of 7,291.67 USD.",
+      "record_ids": [
+        "TXN-0009976",
+        "TXN-0009824",
+        "TXN-0010231",
+        "TXN-0009457",
+        "TXN-0009658",
+        "TXN-0010556",
+        "TXN-0009562",
+        "TXN-0010359",
+        "TXN-0010587",
+        "TXN-0009991"
+      ],
+      "severity": "low",
+      "signal": "income_mismatch",
+      "threshold": 5.0,
+      "value": 6.9
+    }
+  ],
+  "ALT-0013": [
+    {
+      "description": "83% of an inbound credit was sent out again within 48 hours across 1 outbound payment(s).",
+      "record_ids": [
+        "TXN-0009041",
+        "TXN-0009160"
+      ],
+      "severity": "medium",
+      "signal": "pass_through",
+      "threshold": 0.8,
+      "value": 0.83
+    }
+  ],
+  "ALT-0014": [
+    {
+      "description": "7 cash deposits between 8,000.54 and 9,839.66 USD within 10 days, each under the 10,000.00 USD threshold, totalling 62,285.70 USD.",
+      "record_ids": [
+        "TXN-0012336",
+        "TXN-0012497",
+        "TXN-0012759",
+        "TXN-0012869",
+        "TXN-0012965",
+        "TXN-0013110",
+        "TXN-0013428"
+      ],
+      "severity": "high",
+      "signal": "sub_threshold_cash",
+      "threshold": 3.0,
+      "value": 7.0
+    },
+    {
+      "description": "Average daily volume in the window was 3,654.29 USD, 43.1 times the 84.73 USD per day of the prior 90 days.",
+      "record_ids": [
+        "TXN-0013733",
+        "TXN-0012759",
+        "TXN-0012869",
+        "TXN-0012336",
+        "TXN-0013110"
+      ],
+      "severity": "high",
+      "signal": "velocity_spike",
+      "threshold": 3.0,
+      "value": 43.13
+    },
+    {
+      "description": "Inbound turnover of 63,676.94 USD in the window is 28.6 times the monthly declared income of 2,225.00 USD.",
+      "record_ids": [
+        "TXN-0012759",
+        "TXN-0012869",
+        "TXN-0012336",
+        "TXN-0013110",
+        "TXN-0012497",
+        "TXN-0013428",
+        "TXN-0012965",
+        "TXN-0012381",
+        "TXN-0013136",
+        "TXN-0014640"
+      ],
+      "severity": "high",
+      "signal": "income_mismatch",
+      "threshold": 5.0,
+      "value": 28.62
+    }
+  ],
+  "ALT-0015": [
+    {
+      "description": "2 wire transfers totalling 3,534.43 USD involved high-risk countries (SO, SS).",
+      "record_ids": [
+        "TXN-0008332",
+        "TXN-0009040"
+      ],
+      "severity": "low",
+      "signal": "high_risk_country",
+      "threshold": 2.0,
+      "value": 2.0
+    }
+  ],
+  "ALT-0016": [
+    {
+      "description": "Average daily volume in the window was 2,039.30 USD, 12.6 times the 161.66 USD per day of the prior 90 days.",
+      "record_ids": [
+        "TXN-0016738",
+        "TXN-0017414",
+        "TXN-0018017",
+        "TXN-0017823",
+        "TXN-0017836"
+      ],
+      "severity": "high",
+      "signal": "velocity_spike",
+      "threshold": 3.0,
+      "value": 12.61
+    },
+    {
+      "description": "The account sent funds to 20 different counterparties in the window, totalling 30,436.36 USD.",
+      "record_ids": [
+        "TXN-0015980",
+        "TXN-0016813",
+        "TXN-0017001",
+        "TXN-0017020",
+        "TXN-0017240",
+        "TXN-0017340",
+        "TXN-0017367",
+        "TXN-0017414",
+        "TXN-0017465",
+        "TXN-0017579",
+        "TXN-0017730",
+        "TXN-0017814",
+        "TXN-0017823",
+        "TXN-0017836",
+        "TXN-0017893",
+        "TXN-0017916",
+        "TXN-0018017",
+        "TXN-0018052",
+        "TXN-0018102",
+        "TXN-0018128",
+        "TXN-0018183",
+        "TXN-0018209",
+        "TXN-0018731"
+      ],
+      "severity": "high",
+      "signal": "fan_out",
+      "threshold": 10.0,
+      "value": 20.0
+    },
+    {
+      "description": "Inbound turnover of 30,667.69 USD in the window is 9.4 times the monthly declared income of 3,266.67 USD.",
+      "record_ids": [
+        "TXN-0016738",
+        "TXN-0017663",
+        "TXN-0017021",
+        "TXN-0017399",
+        "TXN-0016247",
+        "TXN-0016141"
+      ],
+      "severity": "medium",
+      "signal": "income_mismatch",
+      "threshold": 5.0,
+      "value": 9.39
+    }
+  ],
+  "ALT-0017": [
+    {
+      "description": "4 cash deposits between 8,288.83 and 9,679.88 USD within 8 days, each under the 10,000.00 USD threshold, totalling 35,193.70 USD.",
+      "record_ids": [
+        "TXN-0017716",
+        "TXN-0017868",
+        "TXN-0018120",
+        "TXN-0018466"
+      ],
+      "severity": "low",
+      "signal": "sub_threshold_cash",
+      "threshold": 3.0,
+      "value": 4.0
+    }
+  ],
+  "ALT-0018": [
+    {
+      "description": "Average daily volume in the window was 9,556.04 USD, 14.1 times the 679.28 USD per day of the prior 90 days.",
+      "record_ids": [
+        "TXN-0012614",
+        "TXN-0012698",
+        "TXN-0012697",
+        "TXN-0010679",
+        "TXN-0010807"
+      ],
+      "severity": "high",
+      "signal": "velocity_spike",
+      "threshold": 3.0,
+      "value": 14.07
+    },
+    {
+      "description": "83% of an inbound credit was sent out again within 48 hours across 2 outbound payment(s).",
+      "record_ids": [
+        "TXN-0012614",
+        "TXN-0012697",
+        "TXN-0012698"
+      ],
+      "severity": "medium",
+      "signal": "pass_through",
+      "threshold": 0.8,
+      "value": 0.83
+    },
+    {
+      "description": "Inbound turnover of 156,246.44 USD in the window is 9.4 times the monthly declared income of 16,541.67 USD.",
+      "record_ids": [
+        "TXN-0012614",
+        "TXN-0010679",
+        "TXN-0010807",
+        "TXN-0012022",
+        "TXN-0010354",
+        "TXN-0010410",
+        "TXN-0011783",
+        "TXN-0012176"
+      ],
+      "severity": "medium",
+      "signal": "income_mismatch",
+      "threshold": 5.0,
+      "value": 9.45
+    }
+  ],
+  "ALT-0019": [
+    {
+      "description": "Average daily volume in the window was 12,363.78 USD, 4.4 times the 2,837.47 USD per day of the prior 90 days.",
+      "record_ids": [
+        "TXN-0010738",
+        "TXN-0010837",
+        "TXN-0010960",
+        "TXN-0011661",
+        "TXN-0011036"
+      ],
+      "severity": "low",
+      "signal": "velocity_spike",
+      "threshold": 3.0,
+      "value": 4.36
+    },
+    {
+      "description": "88% of an inbound credit was sent out again within 48 hours across 3 outbound payment(s).",
+      "record_ids": [
+        "TXN-0010738",
+        "TXN-0010837",
+        "TXN-0010854",
+        "TXN-0010947"
+      ],
+      "severity": "medium",
+      "signal": "pass_through",
+      "threshold": 0.8,
+      "value": 0.88
+    }
+  ],
+  "ALT-0020": [
+    {
+      "description": "Average daily volume in the window was 2,185.04 USD, 16.5 times the 132.35 USD per day of the prior 90 days.",
+      "record_ids": [
+        "TXN-0009750",
+        "TXN-0010703",
+        "TXN-0010227",
+        "TXN-0010386",
+        "TXN-0011124"
+      ],
+      "severity": "high",
+      "signal": "velocity_spike",
+      "threshold": 3.0,
+      "value": 16.51
+    },
+    {
+      "description": "The account sent funds to 17 different counterparties in the window, totalling 32,681.99 USD.",
+      "record_ids": [
+        "TXN-0010227",
+        "TXN-0010313",
+        "TXN-0010370",
+        "TXN-0010386",
+        "TXN-0010432",
+        "TXN-0010440",
+        "TXN-0010493",
+        "TXN-0010522",
+        "TXN-0010703",
+        "TXN-0010744",
+        "TXN-0010929",
+        "TXN-0011124",
+        "TXN-0011145",
+        "TXN-0011242",
+        "TXN-0011299",
+        "TXN-0011323",
+        "TXN-0011389",
+        "TXN-0011392",
+        "TXN-0011703",
+        "TXN-0011890",
+        "TXN-0012137",
+        "TXN-0012670",
+        "TXN-0012773"
+      ],
+      "severity": "medium",
+      "signal": "fan_out",
+      "threshold": 10.0,
+      "value": 17.0
+    },
+    {
+      "description": "Inbound turnover of 32,869.09 USD in the window is 11.1 times the monthly declared income of 2,950.00 USD.",
+      "record_ids": [
+        "TXN-0009750",
+        "TXN-0011039",
+        "TXN-0011741",
+        "TXN-0010096",
+        "TXN-0010749",
+        "TXN-0011381",
+        "TXN-0011346",
+        "TXN-0010729",
+        "TXN-0011958"
+      ],
+      "severity": "high",
+      "signal": "income_mismatch",
+      "threshold": 5.0,
+      "value": 11.14
+    }
+  ],
+  "ALT-0021": [
+    {
+      "description": "2 wire transfers totalling 4,909.54 USD involved high-risk countries (SO, SY).",
+      "record_ids": [
+        "TXN-0012451",
+        "TXN-0012642"
+      ],
+      "severity": "low",
+      "signal": "high_risk_country",
+      "threshold": 2.0,
+      "value": 2.0
+    }
+  ],
+  "ALT-0022": [
+    {
+      "description": "4 transactions in whole multiples of 1,000 USD, totalling 87,000.00 USD.",
+      "record_ids": [
+        "TXN-0005966",
+        "TXN-0006290",
+        "TXN-0006511",
+        "TXN-0007437"
+      ],
+      "severity": "low",
+      "signal": "round_amounts",
+      "threshold": 3.0,
+      "value": 4.0
+    },
+    {
+      "description": "Average daily volume in the window was 3,207.56 USD, 10.7 times the 300.33 USD per day of the prior 54 days.",
+      "record_ids": [
+        "TXN-0005966",
+        "TXN-0006511",
+        "TXN-0006290",
+        "TXN-0007437",
+        "TXN-0008009"
+      ],
+      "severity": "high",
+      "signal": "velocity_spike",
+      "threshold": 3.0,
+      "value": 10.68
+    },
+    {
+      "description": "Inbound turnover of 44,189.36 USD in the window is 6.7 times the monthly declared income of 6,608.33 USD.",
+      "record_ids": [
+        "TXN-0006511",
+        "TXN-0007437",
+        "TXN-0008009",
+        "TXN-0006023",
+        "TXN-0007277"
+      ],
+      "severity": "low",
+      "signal": "income_mismatch",
+      "threshold": 5.0,
+      "value": 6.69
+    }
+  ],
+  "ALT-0023": [
+    {
+      "description": "Average daily volume in the window was 6,828.65 USD, 24.3 times the 281.42 USD per day of the prior 90 days.",
+      "record_ids": [
+        "TXN-0015657",
+        "TXN-0015041",
+        "TXN-0015010",
+        "TXN-0014902",
+        "TXN-0015005"
+      ],
+      "severity": "high",
+      "signal": "velocity_spike",
+      "threshold": 3.0,
+      "value": 24.27
+    },
+    {
+      "description": "100% of an inbound credit was sent out again within 48 hours across 1 outbound payment(s).",
+      "record_ids": [
+        "TXN-0015005",
+        "TXN-0015010"
+      ],
+      "severity": "high",
+      "signal": "pass_through",
+      "threshold": 0.8,
+      "value": 1.0
+    },
+    {
+      "description": "5 wire transfers totalling 193,688.65 USD involved high-risk countries (MM, SO).",
+      "record_ids": [
+        "TXN-0014902",
+        "TXN-0015005",
+        "TXN-0015010",
+        "TXN-0015041",
+        "TXN-0015657"
+      ],
+      "severity": "high",
+      "signal": "high_risk_country",
+      "threshold": 2.0,
+      "value": 5.0
+    },
+    {
+      "description": "Inbound turnover of 73,176.46 USD in the window is 12.0 times the monthly declared income of 6,091.67 USD.",
+      "record_ids": [
+        "TXN-0015041",
+        "TXN-0015005",
+        "TXN-0014885",
+        "TXN-0016850",
+        "TXN-0016094",
+        "TXN-0015119",
+        "TXN-0015579",
+        "TXN-0016219",
+        "TXN-0015705"
+      ],
+      "severity": "high",
+      "signal": "income_mismatch",
+      "threshold": 5.0,
+      "value": 12.01
+    }
+  ],
+  "ALT-0024": [
+    {
+      "description": "The account received funds from 15 different counterparties in the window, totalling 50,369.57 USD.",
+      "record_ids": [
+        "TXN-0008159",
+        "TXN-0008239",
+        "TXN-0008361",
+        "TXN-0008482",
+        "TXN-0008677",
+        "TXN-0008770",
+        "TXN-0008813",
+        "TXN-0008829",
+        "TXN-0008940",
+        "TXN-0008956",
+        "TXN-0008975",
+        "TXN-0009164",
+        "TXN-0009185",
+        "TXN-0009517",
+        "TXN-0009900"
+      ],
+      "severity": "medium",
+      "signal": "fan_in",
+      "threshold": 10.0,
+      "value": 15.0
+    }
+  ],
+  "ALT-0025": [
+    {
+      "description": "Average daily volume in the window was 2,626.02 USD, 6.0 times the 440.70 USD per day of the prior 90 days.",
+      "record_ids": [
+        "TXN-0017306",
+        "TXN-0016736",
+        "TXN-0016356",
+        "TXN-0016905",
+        "TXN-0016660"
+      ],
+      "severity": "medium",
+      "signal": "velocity_spike",
+      "threshold": 3.0,
+      "value": 5.96
+    },
+    {
+      "description": "The account received funds from 13 different counterparties in the window, totalling 40,959.34 USD.",
+      "record_ids": [
+        "TXN-0014692",
+        "TXN-0015248",
+        "TXN-0015298",
+        "TXN-0016005",
+        "TXN-0016345",
+        "TXN-0016356",
+        "TXN-0016433",
+        "TXN-0016479",
+        "TXN-0016563",
+        "TXN-0016660",
+        "TXN-0016672",
+        "TXN-0016678",
+        "TXN-0016736",
+        "TXN-0016755",
+        "TXN-0016905",
+        "TXN-0017235"
+      ],
+      "severity": "low",
+      "signal": "fan_in",
+      "threshold": 10.0,
+      "value": 13.0
+    }
+  ],
+  "ALT-0026": [
+    {
+      "description": "Average daily volume in the window was 1,558.93 USD, 10.4 times the 149.58 USD per day of the prior 90 days.",
+      "record_ids": [
+        "TXN-0010346",
+        "TXN-0010999",
+        "TXN-0011230",
+        "TXN-0010884",
+        "TXN-0010143"
+      ],
+      "severity": "high",
+      "signal": "velocity_spike",
+      "threshold": 3.0,
+      "value": 10.42
+    },
+    {
+      "description": "Inbound turnover of 24,373.12 USD in the window is 8.9 times the monthly declared income of 2,750.00 USD.",
+      "record_ids": [
+        "TXN-0010346",
+        "TXN-0010999",
+        "TXN-0011230",
+        "TXN-0010143",
+        "TXN-0010815",
+        "TXN-0009990",
+        "TXN-0012652"
+      ],
+      "severity": "medium",
+      "signal": "income_mismatch",
+      "threshold": 5.0,
+      "value": 8.86
+    }
+  ],
+  "ALT-0027": [
+    {
+      "description": "6 transactions in whole multiples of 1,000 USD, totalling 145,000.00 USD.",
+      "record_ids": [
+        "TXN-0011918",
+        "TXN-0012080",
+        "TXN-0012310",
+        "TXN-0012848",
+        "TXN-0013217",
+        "TXN-0013398"
+      ],
+      "severity": "high",
+      "signal": "round_amounts",
+      "threshold": 3.0,
+      "value": 6.0
+    },
+    {
+      "description": "Average daily volume in the window was 4,998.65 USD, 40.8 times the 122.40 USD per day of the prior 90 days.",
+      "record_ids": [
+        "TXN-0011918",
+        "TXN-0012080",
+        "TXN-0012310",
+        "TXN-0013217",
+        "TXN-0012848"
+      ],
+      "severity": "high",
+      "signal": "velocity_spike",
+      "threshold": 3.0,
+      "value": 40.84
+    },
+    {
+      "description": "Inbound turnover of 72,357.21 USD in the window is 22.8 times the monthly declared income of 3,166.67 USD.",
+      "record_ids": [
+        "TXN-0013217",
+        "TXN-0012848",
+        "TXN-0013398",
+        "TXN-0014391",
+        "TXN-0012382",
+        "TXN-0013668",
+        "TXN-0014580"
+      ],
+      "severity": "high",
+      "signal": "income_mismatch",
+      "threshold": 5.0,
+      "value": 22.85
+    }
+  ],
+  "ALT-0028": [
+    {
+      "description": "Average daily volume in the window was 2,531.05 USD, 21.3 times the 119.10 USD per day of the prior 51 days.",
+      "record_ids": [
+        "TXN-0005971",
+        "TXN-0005975",
+        "TXN-0007093",
+        "TXN-0006491",
+        "TXN-0006611"
+      ],
+      "severity": "high",
+      "signal": "velocity_spike",
+      "threshold": 3.0,
+      "value": 21.25
+    },
+    {
+      "description": "The account sent funds to 17 different counterparties in the window, totalling 39,129.13 USD.",
+      "record_ids": [
+        "TXN-0005516",
+        "TXN-0005776",
+        "TXN-0005962",
+        "TXN-0005968",
+        "TXN-0006314",
+        "TXN-0006424",
+        "TXN-0006474",
+        "TXN-0006491",
+        "TXN-0006492",
+        "TXN-0006533",
+        "TXN-0006560",
+        "TXN-0006606",
+        "TXN-0006611",
+        "TXN-0006616",
+        "TXN-0006724",
+        "TXN-0006760",
+        "TXN-0007093",
+        "TXN-0007103",
+        "TXN-0007338",
+        "TXN-0007364",
+        "TXN-0007529",
+        "TXN-0007656",
+        "TXN-0008073",
+        "TXN-0008255"
+      ],
+      "severity": "medium",
+      "signal": "fan_out",
+      "threshold": 10.0,
+      "value": 17.0
+    },
+    {
+      "description": "Inbound turnover of 36,802.25 USD in the window is 10.4 times the monthly declared income of 3,550.00 USD.",
+      "record_ids": [
+        "TXN-0005971",
+        "TXN-0005975",
+        "TXN-0006273",
+        "TXN-0006629",
+        "TXN-0007913"
+      ],
+      "severity": "high",
+      "signal": "income_mismatch",
+      "threshold": 5.0,
+      "value": 10.37
+    }
+  ],
+  "ALT-0029": [
+    {
+      "description": "Average daily volume in the window was 2,089.27 USD, 14.2 times the 146.70 USD per day of the prior 90 days.",
+      "record_ids": [
+        "TXN-0010245",
+        "TXN-0011286",
+        "TXN-0009977",
+        "TXN-0009936",
+        "TXN-0010626"
+      ],
+      "severity": "high",
+      "signal": "velocity_spike",
+      "threshold": 3.0,
+      "value": 14.24
+    },
+    {
+      "description": "Inbound turnover of 32,072.85 USD in the window is 9.9 times the monthly declared income of 3,250.00 USD.",
+      "record_ids": [
+        "TXN-0010245",
+        "TXN-0011286",
+        "TXN-0009977",
+        "TXN-0009936",
+        "TXN-0010626",
+        "TXN-0010988",
+        "TXN-0011287",
+        "TXN-0011533",
+        "TXN-0011887",
+        "TXN-0012303"
+      ],
+      "severity": "medium",
+      "signal": "income_mismatch",
+      "threshold": 5.0,
+      "value": 9.87
+    }
+  ],
+  "ALT-0030": [
+    {
+      "description": "4 transactions in whole multiples of 1,000 USD, totalling 98,000.00 USD.",
+      "record_ids": [
+        "TXN-0012027",
+        "TXN-0012241",
+        "TXN-0013128",
+        "TXN-0013341"
+      ],
+      "severity": "low",
+      "signal": "round_amounts",
+      "threshold": 3.0,
+      "value": 4.0
+    },
+    {
+      "description": "100% of an inbound credit was sent out again within 48 hours across 2 outbound payment(s).",
+      "record_ids": [
+        "TXN-0012063",
+        "TXN-0012130",
+        "TXN-0012241"
+      ],
+      "severity": "high",
+      "signal": "pass_through",
+      "threshold": 0.8,
+      "value": 1.0
+    }
+  ],
+  "ALT-0031": [
+    {
+      "description": "Average daily volume in the window was 2,188.06 USD, 6.7 times the 324.58 USD per day of the prior 77 days.",
+      "record_ids": [
+        "TXN-0009211",
+        "TXN-0009216",
+        "TXN-0009872",
+        "TXN-0009983",
+        "TXN-0010373"
+      ],
+      "severity": "high",
+      "signal": "velocity_spike",
+      "threshold": 3.0,
+      "value": 6.74
+    },
+    {
+      "description": "The account sent funds to 15 different counterparties in the window, totalling 30,761.05 USD.",
+      "record_ids": [
+        "TXN-0008150",
+        "TXN-0008253",
+        "TXN-0008483",
+        "TXN-0009537",
+        "TXN-0009550",
+        "TXN-0009657",
+        "TXN-0009771",
+        "TXN-0009857",
+        "TXN-0009872",
+        "TXN-0009941",
+        "TXN-0009983",
+        "TXN-0010206",
+        "TXN-0010309",
+        "TXN-0010373",
+        "TXN-0010416",
+        "TXN-0010472",
+        "TXN-0010528",
+        "TXN-0010699",
+        "TXN-0010958"
+      ],
+      "severity": "medium",
+      "signal": "fan_out",
+      "threshold": 10.0,
+      "value": 15.0
+    },
+    {
+      "description": "Inbound turnover of 33,838.45 USD in the window is 5.2 times the monthly declared income of 6,500.00 USD.",
+      "record_ids": [
+        "TXN-0009211",
+        "TXN-0009216",
+        "TXN-0008414",
+        "TXN-0008387",
+        "TXN-0009065",
+        "TXN-0009694",
+        "TXN-0011158",
+        "TXN-0008680",
+        "TXN-0008187"
+      ],
+      "severity": "low",
+      "signal": "income_mismatch",
+      "threshold": 5.0,
+      "value": 5.21
+    }
+  ],
+  "ALT-0032": [
+    {
+      "description": "2 wire transfers totalling 3,847.57 USD involved high-risk countries (LY).",
+      "record_ids": [
+        "TXN-0015195",
+        "TXN-0015213"
+      ],
+      "severity": "low",
+      "signal": "high_risk_country",
+      "threshold": 2.0,
+      "value": 2.0
+    }
+  ],
+  "ALT-0033": [
+    {
+      "description": "Average daily volume in the window was 1,863.52 USD, 11.7 times the 159.00 USD per day of the prior 90 days.",
+      "record_ids": [
+        "TXN-0013686",
+        "TXN-0013384",
+        "TXN-0013199",
+        "TXN-0012521",
+        "TXN-0012841"
+      ],
+      "severity": "high",
+      "signal": "velocity_spike",
+      "threshold": 3.0,
+      "value": 11.72
+    },
+    {
+      "description": "The account received funds from 14 different counterparties in the window, totalling 29,566.50 USD.",
+      "record_ids": [
+        "TXN-0012496",
+        "TXN-0012521",
+        "TXN-0012567",
+        "TXN-0012841",
+        "TXN-0012856",
+        "TXN-0012900",
+        "TXN-0013067",
+        "TXN-0013199",
+        "TXN-0013202",
+        "TXN-0013259",
+        "TXN-0013309",
+        "TXN-0013384",
+        "TXN-0013466",
+        "TXN-0013786",
+        "TXN-0014260"
+      ],
+      "severity": "low",
+      "signal": "fan_in",
+      "threshold": 10.0,
+      "value": 14.0
+    },
+    {
+      "description": "Inbound turnover of 29,566.50 USD in the window is 7.5 times the monthly declared income of 3,933.33 USD.",
+      "record_ids": [
+        "TXN-0013384",
+        "TXN-0013199",
+        "TXN-0012521",
+        "TXN-0012841",
+        "TXN-0013259",
+        "TXN-0013202",
+        "TXN-0013466",
+        "TXN-0012496",
+        "TXN-0012567",
+        "TXN-0013309"
+      ],
+      "severity": "medium",
+      "signal": "income_mismatch",
+      "threshold": 5.0,
+      "value": 7.52
+    }
+  ],
+  "ALT-0034": [
+    {
+      "description": "3 wire transfers totalling 3,865.91 USD involved high-risk countries (YE).",
+      "record_ids": [
+        "TXN-0015303",
+        "TXN-0016022",
+        "TXN-0016149"
+      ],
+      "severity": "medium",
+      "signal": "high_risk_country",
+      "threshold": 2.0,
+      "value": 3.0
+    }
+  ],
+  "ALT-0035": [
+    {
+      "description": "3 wire transfers totalling 5,893.71 USD involved high-risk countries (KP).",
+      "record_ids": [
+        "TXN-0017054",
+        "TXN-0017456",
+        "TXN-0018342"
+      ],
+      "severity": "medium",
+      "signal": "high_risk_country",
+      "threshold": 2.0,
+      "value": 3.0
+    }
+  ],
+  "ALT-0036": [
+    {
+      "description": "4 transactions in whole multiples of 1,000 USD, totalling 126,000.00 USD.",
+      "record_ids": [
+        "TXN-0009148",
+        "TXN-0009376",
+        "TXN-0010119",
+        "TXN-0010136"
+      ],
+      "severity": "low",
+      "signal": "round_amounts",
+      "threshold": 3.0,
+      "value": 4.0
+    },
+    {
+      "description": "Average daily volume in the window was 4,369.35 USD, 18.9 times the 231.27 USD per day of the prior 85 days.",
+      "record_ids": [
+        "TXN-0009148",
+        "TXN-0010119",
+        "TXN-0009376",
+        "TXN-0010136",
+        "TXN-0011216"
+      ],
+      "severity": "high",
+      "signal": "velocity_spike",
+      "threshold": 3.0,
+      "value": 18.89
+    },
+    {
+      "description": "Inbound turnover of 63,236.93 USD in the window is 13.3 times the monthly declared income of 4,750.00 USD.",
+      "record_ids": [
+        "TXN-0010119",
+        "TXN-0010136",
+        "TXN-0011216",
+        "TXN-0009600",
+        "TXN-0011596",
+        "TXN-0010080"
+      ],
+      "severity": "high",
+      "signal": "income_mismatch",
+      "threshold": 5.0,
+      "value": 13.31
+    }
+  ],
+  "ALT-0037": [
+    {
+      "description": "Average daily volume in the window was 7,783.70 USD, 18.5 times the 420.78 USD per day of the prior 90 days.",
+      "record_ids": [
+        "TXN-0012396",
+        "TXN-0013063",
+        "TXN-0013353",
+        "TXN-0012976",
+        "TXN-0012216"
+      ],
+      "severity": "high",
+      "signal": "velocity_spike",
+      "threshold": 3.0,
+      "value": 18.5
+    },
+    {
+      "description": "100% of an inbound credit was sent out again within 48 hours across 1 outbound payment(s).",
+      "record_ids": [
+        "TXN-0012976",
+        "TXN-0013063"
+      ],
+      "severity": "high",
+      "signal": "pass_through",
+      "threshold": 0.8,
+      "value": 1.0
+    },
+    {
+      "description": "6 wire transfers totalling 219,281.39 USD involved high-risk countries (LY, SS).",
+      "record_ids": [
+        "TXN-0012216",
+        "TXN-0012396",
+        "TXN-0012747",
+        "TXN-0012976",
+        "TXN-0013063",
+        "TXN-0013353"
+      ],
+      "severity": "high",
+      "signal": "high_risk_country",
+      "threshold": 2.0,
+      "value": 6.0
+    },
+    {
+      "description": "Inbound turnover of 96,496.25 USD in the window is 11.7 times the monthly declared income of 8,216.67 USD.",
+      "record_ids": [
+        "TXN-0012396",
+        "TXN-0012976",
+        "TXN-0012053",
+        "TXN-0011901",
+        "TXN-0013268",
+        "TXN-0012256",
+        "TXN-0013792",
+        "TXN-0012966",
+        "TXN-0013798"
+      ],
+      "severity": "high",
+      "signal": "income_mismatch",
+      "threshold": 5.0,
+      "value": 11.74
+    }
+  ],
+  "ALT-0038": [
+    {
+      "description": "Average daily volume in the window was 1,227.50 USD, 11.6 times the 106.21 USD per day of the prior 90 days.",
+      "record_ids": [
+        "TXN-0014825",
+        "TXN-0015239",
+        "TXN-0014497",
+        "TXN-0014304",
+        "TXN-0014758"
+      ],
+      "severity": "high",
+      "signal": "velocity_spike",
+      "threshold": 3.0,
+      "value": 11.56
+    },
+    {
+      "description": "Inbound turnover of 19,651.34 USD in the window is 8.6 times the monthly declared income of 2,291.67 USD.",
+      "record_ids": [
+        "TXN-0014825",
+        "TXN-0014497",
+        "TXN-0014304",
+        "TXN-0014758",
+        "TXN-0014233",
+        "TXN-0015262",
+        "TXN-0015102",
+        "TXN-0014254",
+        "TXN-0015070"
+      ],
+      "severity": "medium",
+      "signal": "income_mismatch",
+      "threshold": 5.0,
+      "value": 8.58
+    }
+  ],
+  "ALT-0039": [
+    {
+      "description": "Average daily volume in the window was 5,298.41 USD, 4.1 times the 1,280.71 USD per day of the prior 56 days.",
+      "record_ids": [
+        "TXN-0007263",
+        "TXN-0007298",
+        "TXN-0008672",
+        "TXN-0006656",
+        "TXN-0007275"
+      ],
+      "severity": "low",
+      "signal": "velocity_spike",
+      "threshold": 3.0,
+      "value": 4.14
+    },
+    {
+      "description": "84% of an inbound credit was sent out again within 48 hours across 1 outbound payment(s).",
+      "record_ids": [
+        "TXN-0007263",
+        "TXN-0007298"
+      ],
+      "severity": "medium",
+      "signal": "pass_through",
+      "threshold": 0.8,
+      "value": 0.84
+    }
+  ],
+  "ALT-0040": [
+    {
+      "description": "4 transactions in whole multiples of 1,000 USD, totalling 147,000.00 USD.",
+      "record_ids": [
+        "TXN-0009140",
+        "TXN-0009395",
+        "TXN-0010108",
+        "TXN-0010693"
+      ],
+      "severity": "low",
+      "signal": "round_amounts",
+      "threshold": 3.0,
+      "value": 4.0
+    },
+    {
+      "description": "Average daily volume in the window was 5,090.71 USD, 27.4 times the 185.52 USD per day of the prior 82 days.",
+      "record_ids": [
+        "TXN-0009140",
+        "TXN-0010108",
+        "TXN-0009395",
+        "TXN-0010693",
+        "TXN-0011473"
+      ],
+      "severity": "high",
+      "signal": "velocity_spike",
+      "threshold": 3.0,
+      "value": 27.44
+    },
+    {
+      "description": "Inbound turnover of 74,831.12 USD in the window is 18.3 times the monthly declared income of 4,083.33 USD.",
+      "record_ids": [
+        "TXN-0010108",
+        "TXN-0010693",
+        "TXN-0011473",
+        "TXN-0011289",
+        "TXN-0008924",
+        "TXN-0010312",
+        "TXN-0009923"
+      ],
+      "severity": "high",
+      "signal": "income_mismatch",
+      "threshold": 5.0,
+      "value": 18.33
+    }
+  ],
+  "ALT-0041": [
+    {
+      "description": "3 cash deposits between 8,772.86 and 9,658.93 USD within 4 days, each under the 10,000.00 USD threshold, totalling 27,499.36 USD.",
+      "record_ids": [
+        "TXN-0009145",
+        "TXN-0009399",
+        "TXN-0009479"
+      ],
+      "severity": "low",
+      "signal": "sub_threshold_cash",
+      "threshold": 3.0,
+      "value": 3.0
+    }
+  ],
+  "ALT-0042": [
+    {
+      "description": "5 cash deposits between 8,769.92 and 9,872.32 USD within 11 days, each under the 10,000.00 USD threshold, totalling 47,160.35 USD.",
+      "record_ids": [
+        "TXN-0008684",
+        "TXN-0008729",
+        "TXN-0009168",
+        "TXN-0009275",
+        "TXN-0009695"
+      ],
+      "severity": "medium",
+      "signal": "sub_threshold_cash",
+      "threshold": 3.0,
+      "value": 5.0
+    }
+  ],
+  "ALT-0043": [
+    {
+      "description": "Average daily volume in the window was 854.09 USD, 6.0 times the 141.75 USD per day of the prior 74 days.",
+      "record_ids": [
+        "TXN-0008577",
+        "TXN-0008980",
+        "TXN-0010798",
+        "TXN-0010831",
+        "TXN-0009224"
+      ],
+      "severity": "high",
+      "signal": "velocity_spike",
+      "threshold": 3.0,
+      "value": 6.03
+    },
+    {
+      "description": "Inbound turnover of 24,616.34 USD in the window is 9.3 times the monthly declared income of 2,658.33 USD.",
+      "record_ids": [
+        "TXN-0008577",
+        "TXN-0008980",
+        "TXN-0010798",
+        "TXN-0009224"
+      ],
+      "severity": "medium",
+      "signal": "income_mismatch",
+      "threshold": 5.0,
+      "value": 9.26
+    }
+  ],
+  "ALT-0044": [
+    {
+      "description": "Average daily volume in the window was 965.84 USD, 5.1 times the 188.29 USD per day of the prior 58 days.",
+      "record_ids": [
+        "TXN-0006814",
+        "TXN-0008965",
+        "TXN-0007504",
+        "TXN-0008107",
+        "TXN-0006655"
+      ],
+      "severity": "medium",
+      "signal": "velocity_spike",
+      "threshold": 3.0,
+      "value": 5.13
+    },
+    {
+      "description": "Inbound turnover of 26,629.29 USD in the window is 8.6 times the monthly declared income of 3,091.67 USD.",
+      "record_ids": [
+        "TXN-0006814",
+        "TXN-0008965",
+        "TXN-0007504",
+        "TXN-0008107",
+        "TXN-0006655"
+      ],
+      "severity": "medium",
+      "signal": "income_mismatch",
+      "threshold": 5.0,
+      "value": 8.61
+    }
+  ],
+  "ALT-0045": [
+    {
+      "description": "3 wire transfers totalling 6,422.90 USD involved high-risk countries (MM, SY).",
+      "record_ids": [
+        "TXN-0011826",
+        "TXN-0012493",
+        "TXN-0012685"
+      ],
+      "severity": "medium",
+      "signal": "high_risk_country",
+      "threshold": 2.0,
+      "value": 3.0
+    }
+  ],
+  "ALT-0046": [
+    {
+      "description": "Average daily volume in the window was 1,250.30 USD, 10.3 times the 121.87 USD per day of the prior 66 days.",
+      "record_ids": [
+        "TXN-0008121",
+        "TXN-0007061",
+        "TXN-0007265",
+        "TXN-0008707",
+        "TXN-0007708"
+      ],
+      "severity": "high",
+      "signal": "velocity_spike",
+      "threshold": 3.0,
+      "value": 10.26
+    },
+    {
+      "description": "Inbound turnover of 19,371.27 USD in the window is 9.3 times the monthly declared income of 2,091.67 USD.",
+      "record_ids": [
+        "TXN-0008121",
+        "TXN-0007061",
+        "TXN-0007265",
+        "TXN-0007833",
+        "TXN-0007854",
+        "TXN-0007704",
+        "TXN-0007754"
+      ],
+      "severity": "medium",
+      "signal": "income_mismatch",
+      "threshold": 5.0,
+      "value": 9.26
+    }
+  ],
+  "ALT-0047": [
+    {
+      "description": "Average daily volume in the window was 1,126.32 USD, 10.9 times the 103.55 USD per day of the prior 90 days.",
+      "record_ids": [
+        "TXN-0010706",
+        "TXN-0011015",
+        "TXN-0010547",
+        "TXN-0010254",
+        "TXN-0011134"
+      ],
+      "severity": "high",
+      "signal": "velocity_spike",
+      "threshold": 3.0,
+      "value": 10.88
+    },
+    {
+      "description": "Inbound turnover of 30,928.29 USD in the window is 9.4 times the monthly declared income of 3,283.33 USD.",
+      "record_ids": [
+        "TXN-0010706",
+        "TXN-0011015",
+        "TXN-0010547",
+        "TXN-0010254",
+        "TXN-0011134",
+        "TXN-0012453",
+        "TXN-0010592",
+        "TXN-0010220",
+        "TXN-0011258"
+      ],
+      "severity": "medium",
+      "signal": "income_mismatch",
+      "threshold": 5.0,
+      "value": 9.42
+    }
+  ],
+  "ALT-0048": [
+    {
+      "description": "Average daily volume in the window was 5,484.74 USD, 3.3 times the 1,674.93 USD per day of the prior 49 days.",
+      "record_ids": [
+        "TXN-0005519",
+        "TXN-0005540",
+        "TXN-0005820",
+        "TXN-0005585",
+        "TXN-0007933"
+      ],
+      "severity": "low",
+      "signal": "velocity_spike",
+      "threshold": 3.0,
+      "value": 3.27
+    },
+    {
+      "description": "The account sent funds to 21 different counterparties in the window, totalling 102,625.94 USD.",
+      "record_ids": [
+        "TXN-0005178",
+        "TXN-0005705",
+        "TXN-0005837",
+        "TXN-0005951",
+        "TXN-0005979",
+        "TXN-0006064",
+        "TXN-0006152",
+        "TXN-0006171",
+        "TXN-0006211",
+        "TXN-0006266",
+        "TXN-0006270",
+        "TXN-0006275",
+        "TXN-0006292",
+        "TXN-0006347",
+        "TXN-0006433",
+        "TXN-0006471",
+        "TXN-0006478",
+        "TXN-0006586",
+        "TXN-0006654",
+        "TXN-0006751",
+        "TXN-0007108",
+        "TXN-0007119",
+        "TXN-0007353",
+        "TXN-0007407",
+        "TXN-0007543",
+        "TXN-0007657",
+        "TXN-0007687",
+        "TXN-0007744",
+        "TXN-0007933",
+        "TXN-0007955"
+      ],
+      "severity": "high",
+      "signal": "fan_out",
+      "threshold": 10.0,
+      "value": 21.0
+    }
+  ],
+  "ALT-0049": [
+    {
+      "description": "Average daily volume in the window was 5,255.99 USD, 13.6 times the 385.80 USD per day of the prior 90 days.",
+      "record_ids": [
+        "TXN-0013991",
+        "TXN-0014143",
+        "TXN-0013124",
+        "TXN-0012928",
+        "TXN-0013281"
+      ],
+      "severity": "high",
+      "signal": "velocity_spike",
+      "threshold": 3.0,
+      "value": 13.62
+    },
+    {
+      "description": "93% of an inbound credit was sent out again within 48 hours across 1 outbound payment(s).",
+      "record_ids": [
+        "TXN-0013991",
+        "TXN-0014143"
+      ],
+      "severity": "medium",
+      "signal": "pass_through",
+      "threshold": 0.8,
+      "value": 0.93
+    },
+    {
+      "description": "Inbound turnover of 79,937.04 USD in the window is 11.2 times the monthly declared income of 7,166.67 USD.",
+      "record_ids": [
+        "TXN-0013991",
+        "TXN-0013124",
+        "TXN-0012973",
+        "TXN-0013988",
+        "TXN-0014367"
+      ],
+      "severity": "high",
+      "signal": "income_mismatch",
+      "threshold": 5.0,
+      "value": 11.15
+    }
+  ],
+  "ALT-0050": [
+    {
+      "description": "4 transactions in whole multiples of 1,000 USD, totalling 97,000.00 USD.",
+      "record_ids": [
+        "TXN-0005967",
+        "TXN-0006248",
+        "TXN-0006602",
+        "TXN-0006842"
+      ],
+      "severity": "low",
+      "signal": "round_amounts",
+      "threshold": 3.0,
+      "value": 4.0
+    },
+    {
+      "description": "Average daily volume in the window was 5,857.91 USD, 4.3 times the 1,348.09 USD per day of the prior 56 days.",
+      "record_ids": [
+        "TXN-0006248",
+        "TXN-0006842",
+        "TXN-0005967",
+        "TXN-0006602",
+        "TXN-0005978"
+      ],
+      "severity": "low",
+      "signal": "velocity_spike",
+      "threshold": 3.0,
+      "value": 4.35
+    },
+    {
+      "description": "100% of an inbound credit was sent out again within 48 hours across 1 outbound payment(s).",
+      "record_ids": [
+        "TXN-0006123",
+        "TXN-0006248"
+      ],
+      "severity": "high",
+      "signal": "pass_through",
+      "threshold": 0.8,
+      "value": 1.0
+    }
+  ],
+  "ALT-0051": [
+    {
+      "description": "Average daily volume in the window was 2,918.69 USD, 5.8 times the 502.28 USD per day of the prior 85 days.",
+      "record_ids": [
+        "TXN-0010748",
+        "TXN-0010944",
+        "TXN-0010838",
+        "TXN-0010818",
+        "TXN-0010806"
+      ],
+      "severity": "medium",
+      "signal": "velocity_spike",
+      "threshold": 3.0,
+      "value": 5.81
+    },
+    {
+      "description": "88% of an inbound credit was sent out again within 48 hours across 2 outbound payment(s).",
+      "record_ids": [
+        "TXN-0010748",
+        "TXN-0010838",
+        "TXN-0010944"
+      ],
+      "severity": "medium",
+      "signal": "pass_through",
+      "threshold": 0.8,
+      "value": 0.88
+    }
+  ],
+  "ALT-0052": [
+    {
+      "description": "5 cash deposits between 8,104.30 and 9,759.84 USD within 13 days, each under the 10,000.00 USD threshold, totalling 43,965.54 USD.",
+      "record_ids": [
+        "TXN-0012946",
+        "TXN-0013467",
+        "TXN-0013664",
+        "TXN-0013861",
+        "TXN-0014283"
+      ],
+      "severity": "medium",
+      "signal": "sub_threshold_cash",
+      "threshold": 3.0,
+      "value": 5.0
+    },
+    {
+      "description": "Average daily volume in the window was 2,845.30 USD, 24.3 times the 117.20 USD per day of the prior 90 days.",
+      "record_ids": [
+        "TXN-0014529",
+        "TXN-0012946",
+        "TXN-0013861",
+        "TXN-0014283",
+        "TXN-0013664"
+      ],
+      "severity": "high",
+      "signal": "velocity_spike",
+      "threshold": 3.0,
+      "value": 24.28
+    },
+    {
+      "description": "Inbound turnover of 45,285.63 USD in the window is 19.5 times the monthly declared income of 2,316.67 USD.",
+      "record_ids": [
+        "TXN-0012946",
+        "TXN-0013861",
+        "TXN-0014283",
+        "TXN-0013664",
+        "TXN-0013467",
+        "TXN-0013417",
+        "TXN-0012220",
+        "TXN-0013916",
+        "TXN-0014315"
+      ],
+      "severity": "high",
+      "signal": "income_mismatch",
+      "threshold": 5.0,
+      "value": 19.55
+    }
+  ],
+  "ALT-0053": [
+    {
+      "description": "4 transactions in whole multiples of 1,000 USD, totalling 137,000.00 USD.",
+      "record_ids": [
+        "TXN-0014456",
+        "TXN-0014664",
+        "TXN-0015313",
+        "TXN-0015385"
+      ],
+      "severity": "low",
+      "signal": "round_amounts",
+      "threshold": 3.0,
+      "value": 4.0
+    },
+    {
+      "description": "Average daily volume in the window was 4,880.80 USD, 15.3 times the 318.66 USD per day of the prior 90 days.",
+      "record_ids": [
+        "TXN-0014456",
+        "TXN-0015313",
+        "TXN-0014664",
+        "TXN-0015385",
+        "TXN-0015435"
+      ],
+      "severity": "high",
+      "signal": "velocity_spike",
+      "threshold": 3.0,
+      "value": 15.32
+    },
+    {
+      "description": "Inbound turnover of 71,813.68 USD in the window is 9.2 times the monthly declared income of 7,800.00 USD.",
+      "record_ids": [
+        "TXN-0015313",
+        "TXN-0015385",
+        "TXN-0015435",
+        "TXN-0015516",
+        "TXN-0016801",
+        "TXN-0014075",
+        "TXN-0014620"
+      ],
+      "severity": "medium",
+      "signal": "income_mismatch",
+      "threshold": 5.0,
+      "value": 9.21
+    }
+  ],
+  "ALT-0054": [
+    {
+      "description": "Average daily volume in the window was 11,512.01 USD, 4.3 times the 2,682.07 USD per day of the prior 90 days.",
+      "record_ids": [
+        "TXN-0017920",
+        "TXN-0017816",
+        "TXN-0017699",
+        "TXN-0017056",
+        "TXN-0017104"
+      ],
+      "severity": "low",
+      "signal": "velocity_spike",
+      "threshold": 3.0,
+      "value": 4.29
+    },
+    {
+      "description": "100% of an inbound credit was sent out again within 48 hours across 2 outbound payment(s).",
+      "record_ids": [
+        "TXN-0017056",
+        "TXN-0017069",
+        "TXN-0017104"
+      ],
+      "severity": "high",
+      "signal": "pass_through",
+      "threshold": 0.8,
+      "value": 1.0
+    },
+    {
+      "description": "6 wire transfers totalling 246,451.48 USD involved high-risk countries (IR, SS).",
+      "record_ids": [
+        "TXN-0017056",
+        "TXN-0017069",
+        "TXN-0017104",
+        "TXN-0017699",
+        "TXN-0017816",
+        "TXN-0017920"
+      ],
+      "severity": "high",
+      "signal": "high_risk_country",
+      "threshold": 2.0,
+      "value": 6.0
+    }
+  ],
+  "ALT-0055": [
+    {
+      "description": "Average daily volume in the window was 919.52 USD, 5.7 times the 160.24 USD per day of the prior 90 days.",
+      "record_ids": [
+        "TXN-0014981",
+        "TXN-0014118",
+        "TXN-0013778",
+        "TXN-0015561",
+        "TXN-0015800"
+      ],
+      "severity": "medium",
+      "signal": "velocity_spike",
+      "threshold": 3.0,
+      "value": 5.74
+    },
+    {
+      "description": "Inbound turnover of 26,068.56 USD in the window is 8.4 times the monthly declared income of 3,116.67 USD.",
+      "record_ids": [
+        "TXN-0014981",
+        "TXN-0014118",
+        "TXN-0013778",
+        "TXN-0015800"
+      ],
+      "severity": "medium",
+      "signal": "income_mismatch",
+      "threshold": 5.0,
+      "value": 8.36
+    }
+  ],
+  "ALT-0056": [
+    {
+      "description": "Average daily volume in the window was 9,483.83 USD, 43.3 times the 219.24 USD per day of the prior 90 days.",
+      "record_ids": [
+        "TXN-0011656",
+        "TXN-0011838",
+        "TXN-0013083",
+        "TXN-0010378",
+        "TXN-0011816"
+      ],
+      "severity": "high",
+      "signal": "velocity_spike",
+      "threshold": 3.0,
+      "value": 43.26
+    },
+    {
+      "description": "92% of an inbound credit was sent out again within 48 hours across 1 outbound payment(s).",
+      "record_ids": [
+        "TXN-0011656",
+        "TXN-0011838"
+      ],
+      "severity": "medium",
+      "signal": "pass_through",
+      "threshold": 0.8,
+      "value": 0.92
+    },
+    {
+      "description": "Inbound turnover of 148,100.05 USD in the window is 39.0 times the monthly declared income of 3,800.00 USD.",
+      "record_ids": [
+        "TXN-0011656",
+        "TXN-0013083",
+        "TXN-0010378",
+        "TXN-0011816",
+        "TXN-0012557"
+      ],
+      "severity": "high",
+      "signal": "income_mismatch",
+      "threshold": 5.0,
+      "value": 38.97
+    }
+  ],
+  "ALT-0057": [
+    {
+      "description": "Average daily volume in the window was 4,474.64 USD, 18.0 times the 248.86 USD per day of the prior 90 days.",
+      "record_ids": [
+        "TXN-0012516",
+        "TXN-0012569",
+        "TXN-0012538",
+        "TXN-0012673",
+        "TXN-0014263"
+      ],
+      "severity": "high",
+      "signal": "velocity_spike",
+      "threshold": 3.0,
+      "value": 17.98
+    },
+    {
+      "description": "86% of an inbound credit was sent out again within 48 hours across 2 outbound payment(s).",
+      "record_ids": [
+        "TXN-0012516",
+        "TXN-0012538",
+        "TXN-0012569"
+      ],
+      "severity": "medium",
+      "signal": "pass_through",
+      "threshold": 0.8,
+      "value": 0.86
+    },
+    {
+      "description": "Inbound turnover of 71,200.22 USD in the window is 14.2 times the monthly declared income of 5,016.67 USD.",
+      "record_ids": [
+        "TXN-0012516",
+        "TXN-0012673",
+        "TXN-0013127"
+      ],
+      "severity": "high",
+      "signal": "income_mismatch",
+      "threshold": 5.0,
+      "value": 14.19
+    }
+  ],
+  "ALT-0058": [
+    {
+      "description": "Average daily volume in the window was 954.31 USD, 7.1 times the 134.98 USD per day of the prior 90 days.",
+      "record_ids": [
+        "TXN-0014535",
+        "TXN-0015654",
+        "TXN-0014004",
+        "TXN-0013629",
+        "TXN-0015101"
+      ],
+      "severity": "high",
+      "signal": "velocity_spike",
+      "threshold": 3.0,
+      "value": 7.07
+    },
+    {
+      "description": "Inbound turnover of 25,965.48 USD in the window is 8.0 times the monthly declared income of 3,250.00 USD.",
+      "record_ids": [
+        "TXN-0014535",
+        "TXN-0015654",
+        "TXN-0014004",
+        "TXN-0014235",
+        "TXN-0014844",
+        "TXN-0013615",
+        "TXN-0016286",
+        "TXN-0014150"
+      ],
+      "severity": "medium",
+      "signal": "income_mismatch",
+      "threshold": 5.0,
+      "value": 7.99
+    }
+  ],
+  "ALT-0059": [
+    {
+      "description": "Average daily volume in the window was 3,117.36 USD, 8.9 times the 351.19 USD per day of the prior 90 days.",
+      "record_ids": [
+        "TXN-0013488",
+        "TXN-0013539",
+        "TXN-0013471",
+        "TXN-0015584",
+        "TXN-0014416"
+      ],
+      "severity": "high",
+      "signal": "velocity_spike",
+      "threshold": 3.0,
+      "value": 8.88
+    },
+    {
+      "description": "92% of an inbound credit was sent out again within 48 hours across 2 outbound payment(s).",
+      "record_ids": [
+        "TXN-0013488",
+        "TXN-0013539",
+        "TXN-0013638"
+      ],
+      "severity": "medium",
+      "signal": "pass_through",
+      "threshold": 0.8,
+      "value": 0.92
+    },
+    {
+      "description": "Inbound turnover of 49,120.14 USD in the window is 5.9 times the monthly declared income of 8,316.67 USD.",
+      "record_ids": [
+        "TXN-0013488",
+        "TXN-0013471",
+        "TXN-0015584",
+        "TXN-0014416",
+        "TXN-0013931",
+        "TXN-0014278"
+      ],
+      "severity": "low",
+      "signal": "income_mismatch",
+      "threshold": 5.0,
+      "value": 5.91
+    }
+  ],
+  "ALT-0060": [
+    {
+      "description": "5 cash deposits between 8,286.32 and 9,490.33 USD within 7 days, each under the 10,000.00 USD threshold, totalling 44,216.85 USD.",
+      "record_ids": [
+        "TXN-0008100",
+        "TXN-0008226",
+        "TXN-0008395",
+        "TXN-0008568",
+        "TXN-0008696"
+      ],
+      "severity": "medium",
+      "signal": "sub_threshold_cash",
+      "threshold": 3.0,
+      "value": 5.0
+    },
+    {
+      "description": "Average daily volume in the window was 1,597.96 USD, 8.9 times the 180.34 USD per day of the prior 60 days.",
+      "record_ids": [
+        "TXN-0008395",
+        "TXN-0008226",
+        "TXN-0008100",
+        "TXN-0008696",
+        "TXN-0008568"
+      ],
+      "severity": "high",
+      "signal": "velocity_spike",
+      "threshold": 3.0,
+      "value": 8.86
+    },
+    {
+      "description": "Inbound turnover of 44,773.68 USD in the window is 13.5 times the monthly declared income of 3,308.33 USD.",
+      "record_ids": [
+        "TXN-0008395",
+        "TXN-0008226",
+        "TXN-0008100",
+        "TXN-0008696",
+        "TXN-0008568",
+        "TXN-0008864"
+      ],
+      "severity": "high",
+      "signal": "income_mismatch",
+      "threshold": 5.0,
+      "value": 13.53
+    }
+  ]
+}

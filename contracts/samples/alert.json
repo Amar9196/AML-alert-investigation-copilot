@@ -1,0 +1,9 @@
+{
+  "alert_id": "ALT-0001",
+  "customer_id": "CUST-0001",
+  "rule": "STRUCTURING",
+  "window_start": "2026-07-01",
+  "window_end": "2026-07-14",
+  "score": 0.82,
+  "created_at": "2026-07-15T06:00:00Z"
+}

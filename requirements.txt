@@ -1,0 +1,9 @@
+boto3==1.44.17
+streamlit==1.68.0
+pytest==9.2.0
+jsonschema==4.26.0
+pandas==3.1.2
+pyarrow==26.0.1
+Faker==40.63.0
+networkx==3.7
+pyvis==0.3.2

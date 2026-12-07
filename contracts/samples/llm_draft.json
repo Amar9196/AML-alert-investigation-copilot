@@ -1,0 +1,64 @@
+{
+  "recommendation": "ESCALATE",
+  "confidence": 0.9,
+  "typologies": [
+    {
+      "typology_id": "TYP-STRUCTURING",
+      "score": 0.9
+    },
+    {
+      "typology_id": "TYP-PROFILE_MISMATCH",
+      "score": 0.4
+    }
+  ],
+  "narrative": [
+    {
+      "sentence": "Alert ALT-0001 was raised by the structuring rule for CUST-0001 for 2026-07-01 to 2026-07-14.",
+      "citations": [
+        "ALT-0001",
+        "CUST-0001"
+      ]
+    },
+    {
+      "sentence": "Seven cash deposits between 9,400.00 and 9,900.00 USD were made to ACC-00001 in 13 days, each below the 10,000 USD threshold.",
+      "citations": [
+        "ACC-00001",
+        "TXN-0000104",
+        "TXN-0000105",
+        "TXN-0000106",
+        "TXN-0000107",
+        "TXN-0000108",
+        "TXN-0000110",
+        "TXN-0000111"
+      ]
+    },
+    {
+      "sentence": "The deposits total 67,600.00 USD, above the declared annual income of 42,000.00 USD.",
+      "citations": [
+        "CUST-0001",
+        "TXN-0000104",
+        "TXN-0000105",
+        "TXN-0000106",
+        "TXN-0000107",
+        "TXN-0000108",
+        "TXN-0000110",
+        "TXN-0000111"
+      ]
+    },
+    {
+      "sentence": "The only other inflows are payroll transfers from CP-00001, which fit the customer's occupation.",
+      "citations": [
+        "CP-00001",
+        "TXN-0000101",
+        "TXN-0000102",
+        "TXN-0000109"
+      ]
+    },
+    {
+      "sentence": "The pattern matches the structuring typology.",
+      "citations": [
+        "TYP-STRUCTURING"
+      ]
+    }
+  ]
+}

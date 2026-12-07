@@ -1,0 +1,28 @@
+{
+  "customer": {
+    "customer_id": "CUST-0001",
+    "name": "Marcus Delavane",
+    "segment": "retail",
+    "risk_rating": "medium",
+    "country": "US",
+    "occupation": "Barista",
+    "declared_income": 42000,
+    "onboarding_date": "2024-03-18"
+  },
+  "accounts": [
+    {
+      "account_id": "ACC-00001",
+      "customer_id": "CUST-0001",
+      "type": "checking",
+      "open_date": "2024-03-18",
+      "status": "open"
+    },
+    {
+      "account_id": "ACC-00002",
+      "customer_id": "CUST-0001",
+      "type": "savings",
+      "open_date": "2024-03-18",
+      "status": "open"
+    }
+  ]
+}

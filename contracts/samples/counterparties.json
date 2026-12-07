@@ -1,0 +1,40 @@
+{
+  "counterparties": [
+    {
+      "counterparty_id": "CP-00001",
+      "name": "Harbor Street Cafe Group",
+      "country": "US",
+      "type": "business",
+      "is_internal": false
+    },
+    {
+      "counterparty_id": "CP-00002",
+      "name": "Elena Brightwater",
+      "country": "US",
+      "type": "individual",
+      "is_internal": false
+    }
+  ],
+  "edges": [
+    {
+      "counterparty_id": "CP-00001",
+      "direction": "in",
+      "txn_count": 3,
+      "total_amount": 6450.0,
+      "txn_ids": [
+        "TXN-0000101",
+        "TXN-0000102",
+        "TXN-0000109"
+      ]
+    },
+    {
+      "counterparty_id": "CP-00002",
+      "direction": "out",
+      "txn_count": 1,
+      "total_amount": 1400.0,
+      "txn_ids": [
+        "TXN-0000103"
+      ]
+    }
+  ]
+}
